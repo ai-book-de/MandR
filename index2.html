@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>致樹冠羞避者的祈禱——盤伽大陸的雙人行旅與「需求」之問</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy palette (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Domain scene tokens (no inline hex in body) */
+      --sky-canopy: #dce8ee;
+      --leaf-mid: #4d8360;
+      --bark-dark: #4f463b;
+      --river-water: #567a87;
+      --night-water: #1b2c36;
+      --night-surface: #223845;
+      --night-text: #eef4f6;
+      --sea-biolum: #58b8d6;
+      --sea-biolum-glow: #92e2fa;
+
+      /* Fonts (Non-Latin zh-Hant first) */
+      --font-headline: 'Noto Serif TC', 'Literata', serif;
+      --font-body: 'Noto Sans TC', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 3. Shared tokens */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    /* Typography roles */
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+    }
+    .mono-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    /* Hero Masthead */
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--border-soft);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero h1 {
+      font-size: var(--display-size);
+      line-height: 1.18;
+      max-width: 24ch;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      max-width: 58ch;
+    }
+
+    /* Almanac Strip (Canopy Defining Treatment #2) */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 0;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .season-cell:hover {
+      transform: translateY(-2px);
+      background: var(--surface-container);
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    /* Epigraph & Key Summary Grid */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card.is-interactive:hover {
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight p,
+    .card.is-leaf-highlight h3 {
+      color: var(--on-primary-container);
+    }
+
+    .epigraph-quote {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.75;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+    .epigraph-source {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .metric-tile.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      grid-column: 1 / -1;
+    }
+    .metric-val {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.2;
+    }
+    .metric-cap {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .metric-tile.is-leaf-highlight .metric-cap {
+      color: var(--on-primary-container);
+    }
+
+    /* Section framing */
+    .section-block {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--border-soft);
+    }
+    .section-header {
+      margin-bottom: var(--space-xl);
+      max-width: 66ch;
+    }
+    .section-header h2 {
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+    .section-header p {
+      color: var(--on-surface-variant);
+    }
+
+    /* ══ PIN CORE (Scrollytelling) ══════════════════════════════════ */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      min-height: 92vh;
+      display: grid;
+      align-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 12vh 0 22vh;
+    }
+    .step {
+      min-height: 68vh;
+      display: grid;
+      align-content: center;
+      padding: var(--space-md) 0;
+    }
+    /* ══ end PIN CORE ══════════════════════════════════════════════ */
+
+    .step-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.45;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), box-shadow var(--dur-long) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      box-shadow: var(--shadow-soft);
+    }
+    .step-idx {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .step-card h3 {
+      font-size: var(--subhead-size);
+      margin-bottom: var(--space-sm);
+    }
+    .step-card p + p {
+      margin-top: var(--space-sm);
+    }
+    .step-quote {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Map Figure Panel */
+    .map-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .map-svg-wrap {
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      overflow: hidden;
+    }
+    .map-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .map-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .map-readout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+    .satchel-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .tag-pill.is-green {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Interactive Section 2: Crown Shyness Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .canvas-box {
+      background: var(--sky-canopy);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      border: var(--border-soft);
+      min-height: 360px;
+      position: relative;
+    }
+    .canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+    }
+    .control-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mini-stat {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .mini-stat .val {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Section 3: Peb Economy Explorer */
+    .peb-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .ledger-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .ledger-row {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .ledger-row td {
+      padding: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    .ledger-row:hover {
+      background: var(--surface-container);
+    }
+    .ledger-row.is-selected {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .ledger-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .cycle-nodes {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .cycle-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .cycle-btn:hover {
+      background: var(--surface-container);
+    }
+    .cycle-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .cycle-btn.is-active .mono-tag {
+      color: var(--on-primary);
+    }
+
+    /* Interactive Section 4: Fab Shack Materials & Coastlands Ethics */
+    .material-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .material-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .mat-btn {
+      min-height: 48px;
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .mat-btn:hover { background: var(--surface-container); }
+    .mat-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .mat-btn.is-selected .tag-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .compare-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    /* Section 5: Two Categories of Needs + Bioluminescent Finale */
+    .needs-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .needs-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .needs-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--data-1);
+    }
+    .needs-list.is-ochre li {
+      border-left-color: var(--data-2);
+    }
+
+    .finale-card {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-long) var(--ease-in-out), color var(--dur-long) var(--ease-in-out);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .finale-card.is-night {
+      background: var(--night-water);
+      color: var(--night-text);
+    }
+    .finale-card.is-night h3,
+    .finale-card.is-night p {
+      color: var(--night-text);
+    }
+    .finale-card.is-night .kicker {
+      color: var(--sea-biolum-glow);
+    }
+    .wave-strip {
+      height: 64px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-long) var(--ease-in-out);
+    }
+    .finale-card.is-night .wave-strip {
+      background: var(--night-surface);
+    }
+
+    /* Footer */
+    .footer-note {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic {
+        position: sticky;
+        top: 0;
+        min-height: auto;
+        z-index: 2;
+      }
+      .steps { padding: var(--space-lg) 0; }
+      .step { min-height: 50vh; }
+      .intro-grid,
+      .sim-grid,
+      .peb-layout,
+      .material-grid,
+      .needs-columns,
+      .map-readout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .hero { padding: var(--space-xl) 0 var(--space-lg); }
+      .section-block { padding: var(--space-xl) 0; }
+      .summary-metrics { grid-template-columns: 1fr; }
+      .stat-pair { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- ── HERO & ALMANAC STRIP ── -->
+    <header class="hero">
+      <div>
+        <span class="kicker">《僧侶與機器人》第二部導讀・貝琪・錢伯斯原著</span>
+        <h1>致樹冠羞避者的祈禱：盤伽大陸的雙人行旅與「需求」之問</h1>
+        <p class="hero-lede">
+          茶僧德克斯與野生機器人苔帽走出荒野，踏上奶油色的高速公路。他們原本要前往大城尋找答案，卻在林地、河域、海岸與家庭農場之間，發現樹冠彼此禮讓的祕密——以及「無須證明價值也能安然存在」的課題。
+        </p>
+      </div>
+
+      <nav class="season-strip" aria-label="六段旅程章節導覽">
+        <span class="season-strip-label">PANGA ROUTE · 01–06</span>
+        <div class="season-cells">
+          <button type="button" class="season-cell is-prep" onclick="jumpToStep(0)">01 公路</button>
+          <button type="button" class="season-cell is-prep" onclick="jumpToStep(1)">02 林地</button>
+          <button type="button" class="season-cell" onclick="jumpToStep(2)">03 河域</button>
+          <button type="button" class="season-cell" onclick="jumpToStep(3)">04 海岸</button>
+          <button type="button" class="season-cell is-peak" onclick="jumpToStep(4)">05 灌木林</button>
+          <button type="button" class="season-cell is-peak" onclick="jumpToStep(5)">06 繞道</button>
+        </div>
+      </nav>
+
+      <div class="intro-grid">
+        <div class="card">
+          <span class="kicker">卷首箴言</span>
+          <blockquote class="epigraph-quote" style="margin:0;">
+            「若不善用造物（Constructs），你將難解奧秘（Mysteries）；若不通曉奧秘，你的造物終將傾頹。尋得追求兩者的力量，因為這正是我們的祈禱。而為此，請欣然接納慰藉（Comfort），因為若無慰藉，你便無法保持堅強。」
+          </blockquote>
+          <div class="epigraph-source">——《六神箴言・西巴克蘭版》（The Insights of the Six）</div>
+        </div>
+
+        <div class="summary-metrics">
+          <div class="metric-tile">
+            <span class="mono-tag">第一筆社群紀錄</span>
+            <span class="metric-val">38 枚卵石</span>
+            <span class="metric-cap">斯圖普村民手寫給予苔帽的謝意</span>
+          </div>
+          <div class="metric-tile">
+            <span class="mono-tag">自我邊界維護</span>
+            <span class="metric-val">1 件重印義肢</span>
+            <span class="metric-cap">在凱特登岸地熔解原零件重製</span>
+          </div>
+          <div class="metric-tile is-leaf-highlight">
+            <span class="mono-tag">貫穿全書的提問</span>
+            <span class="metric-val">「人類究竟需要什麼？」</span>
+            <span class="metric-cap">從生存物資、社區互惠，最終轉向對自身存在的接納與陪伴</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── SECTION 1: STICKY SCROLLYTELLING MAP ── -->
+    <section class="section-block" id="journey-section">
+      <div class="section-header">
+        <span class="kicker">第一部分・六境巡禮</span>
+        <h2>從荒野走向大城的路上，每個停靠點都在改寫「需求」的定義</h2>
+        <p>向下捲動右側行旅紀事（或點擊地圖上的地標），觀察德克斯與苔帽如何穿過六片生態地景，並在臨近大城終點前選擇轉向無名海灘。</p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic">
+          <div class="map-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+              <span class="mono-tag" id="mapStageTag">STAGE 01 / 06 · 公路</span>
+              <span class="tag-pill" id="mapBiomeBadge">野生與文明的交界</span>
+            </div>
+
+            <div class="map-svg-wrap">
+              <svg id="pangaMapSvg" viewBox="0 0 560 360" role="img" aria-label="盤伽大陸旅程路線圖：從公路經林地、河域、海岸、灌木林至無名海灘">
+                <!-- Subtle terrain contours -->
+                <path d="M 0,90 Q 140,60 280,105 T 560,80 L 560,0 L 0,0 Z" fill="var(--surface-container-low)" opacity="0.7" />
+                <path d="M 390,140 Q 460,180 440,260 T 560,360 L 340,360 Q 370,250 390,140 Z" fill="var(--sky-canopy)" opacity="0.65" />
+                <path d="M 180,165 Q 250,190 295,215 T 435,235" fill="none" stroke="var(--river-water)" stroke-width="6" stroke-linecap="round" opacity="0.35" />
+
+                <!-- Unhighlighted full route base -->
+                <path d="M 62,72 C 120,76 140,122 182,126 C 230,130 245,175 292,190 C 345,208 395,180 422,226 C 445,266 340,284 264,284 C 195,284 185,322 128,318" fill="none" stroke="var(--outline-variant)" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round" />
+
+                <!-- Route segments drawn progressively -->
+                <path id="seg0" d="M 62,72 C 95,74 115,88 128,98" fill="none" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round" />
+                <path id="seg1" d="M 128,98 C 150,115 162,124 182,126" fill="none" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round" />
+                <path id="seg2" d="M 182,126 C 230,130 245,175 292,190" fill="none" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round" />
+                <path id="seg3" d="M 292,190 C 345,208 395,180 422,226" fill="none" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round" />
+                <path id="seg4" d="M 422,226 C 445,266 340,284 264,284" fill="none" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round" />
+                <path id="seg5" d="M 264,284 C 195,284 185,322 128,318" fill="none" stroke="var(--tertiary)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="8 4" />
+
+                <!-- Destination City (unreached terminus) -->
+                <g opacity="0.55">
+                  <rect x="448" y="308" width="22" height="18" rx="3" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+                  <path d="M 264,284 Q 360,296 445,316" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="3 4" />
+                  <text x="459" y="342" text-anchor="middle" font-size="11" fill="var(--secondary)" font-family="var(--font-body)">大城（計畫終點）</text>
+                </g>
+
+                <!-- 6 Interactive Station Nodes -->
+                <g class="map-node" id="node0" onclick="jumpToStep(0)" role="button" tabindex="0" aria-label="前往第一章：公路">
+                  <circle cx="62" cy="72" r="11" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" />
+                  <text x="62" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">01 公路</text>
+                </g>
+                <g class="map-node" id="node1" onclick="jumpToStep(1)" role="button" tabindex="0" aria-label="前往第二章：林地斯圖普村">
+                  <circle cx="182" cy="126" r="11" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" />
+                  <text x="182" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">02 斯圖普村</text>
+                </g>
+                <g class="map-node" id="node2" onclick="jumpToStep(2)" role="button" tabindex="0" aria-label="前往第三章：河域凱特登岸地">
+                  <circle cx="292" cy="190" r="11" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" />
+                  <text x="292" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">03 凱特登岸地</text>
+                </g>
+                <g class="map-node" id="node3" onclick="jumpToStep(3)" role="button" tabindex="0" aria-label="前往第四章：海岸船難邊緣">
+                  <circle cx="422" cy="226" r="11" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" />
+                  <text x="454" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">04 船難海岸</text>
+                </g>
+                <g class="map-node" id="node4" onclick="jumpToStep(4)" role="button" tabindex="0" aria-label="前往第五章：灌木林家族農場">
+                  <circle cx="264" cy="284" r="11" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" />
+                  <text x="264" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">05 家族農場</text>
+                </g>
+                <g class="map-node" id="node5" onclick="jumpToStep(5)" role="button" tabindex="0" aria-label="前往第六章：繞道無名海灘">
+                  <circle cx="128" cy="318" r="11" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2.5" />
+                  <text x="128" y="346" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tertiary)" font-family="var(--font-body)">06 無名海灘</text>
+                </g>
+
+                <!-- Active Traveler Indicator -->
+                <circle id="activePulse" cx="62" cy="72" r="17" fill="none" stroke="var(--tertiary)" stroke-width="2" opacity="0.85" />
+              </svg>
+            </div>
+
+            <div class="map-readout">
+              <div>
+                <span class="mono-tag">此刻的內在課題</span>
+                <p id="mapLesson" style="font-weight:700;margin-top:var(--space-xs);font-size:0.95rem;"></p>
+              </div>
+              <div>
+                <span class="mono-tag">苔帽的斜背包收藏</span>
+                <div class="satchel-list" id="mapSatchel"></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 2: CROWN SHYNESS SIMULATOR ── -->
+    <section class="section-block reveal-item" id="canopy-section">
+      <div class="section-header">
+        <span class="kicker">第二部分・核心意象模擬</span>
+        <h2>樹冠羞避（Crown Shyness）：留白並非疏離，而是讓彼此都有光</h2>
+        <p>第五章裡，苔帽喚停德克斯的牛車，指著頭頂看似稀疏卻其實生機盎然的樹梢——每棵樹在臨近彼此前主動停下生長，在樹冠間畫出清晰的藍天邊界。拖曳滑桿，體會這道自然現象與書中人際界線的隱喻。</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="canvas-box">
+          <canvas id="canopyCanvas" aria-label="樹冠羞避動態模擬畫布"></canvas>
+        </div>
+
+        <div class="card is-interactive control-stack">
+          <div class="input-group">
+            <label class="input-label" for="bufferSlider">
+              <span>樹冠禮讓間距（Canopy Buffer）</span>
+              <span class="mono-tag" id="bufferVal">65%</span>
+            </label>
+            <input type="range" id="bufferSlider" min="0" max="100" value="65" oninput="updateCanopyFromSlider(this.value)">
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="windSlider">
+              <span>林間微風與日照（Breeze &amp; Sway）</span>
+              <span class="mono-tag" id="windVal">35%</span>
+            </label>
+            <input type="range" id="windSlider" min="0" max="100" value="35" oninput="updateWindFromSlider(this.value)">
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary is-selected" id="modeEcologyBtn" onclick="setCanopyMode('ecology')">植物生態視角</button>
+            <button type="button" class="btn btn-secondary" id="modeMetaphorBtn" onclick="setCanopyMode('metaphor')">德克斯與苔帽隱喻</button>
+          </div>
+
+          <div class="stat-pair">
+            <div class="mini-stat">
+              <span class="mono-tag">藍天邊界比例</span>
+              <div class="val" id="skyGapStat">28%</div>
+            </div>
+            <div class="mini-stat">
+              <span class="mono-tag">林下獲光指數</span>
+              <div class="val" id="lightStat">74%</div>
+            </div>
+          </div>
+
+          <div style="padding-top:var(--space-xs);border-top:var(--border-soft);">
+            <span class="mono-tag" id="canopyModeLabel">奧秘之神薩瑪法的啟示</span>
+            <p id="canopyCaption" style="margin-top:var(--space-xs);font-size:0.9375rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 3: PEBS ECONOMY EXPLORER ── -->
+    <section class="section-block reveal-item" id="pebs-section">
+      <div class="section-header">
+        <span class="kicker">第三部分・盤伽互惠經濟</span>
+        <h2>沒有資本懲罰的「卵石（Pebs）」帳本：我們感謝你，因為我們看見你</h2>
+        <p>在林地村落斯圖普，苔帽幫村民修門、補胎、給狗梳毛後，收到一張寫著六組數字的手寫筆記紙。它不是資本貨幣，而是社群用來確認「彼此勞動力受人珍視」的公共記號。</p>
+      </div>
+
+      <div class="peb-layout">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--space-sm);">
+            <h3>艾達女士的手寫紙條</h3>
+            <span class="tag-pill">總計：38 pebs</span>
+          </div>
+          <p style="font-size:0.9375rem;color:var(--on-surface-variant);margin-bottom:var(--space-md);">點擊任一項目，查看這份勞動如何融入社區互惠：</p>
+
+          <table class="ledger-table" aria-label="苔帽的 38 枚卵石紀錄表">
+            <thead>
+              <tr>
+                <th>協助項目</th>
+                <th>來源帳號</th>
+                <th style="text-align:right;">卵石數</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+
+          <div id="ledgerDetail" style="margin-top:var(--space-md);padding:var(--space-md);background:var(--background);border-radius:var(--rounded);font-size:0.9375rem;"></div>
+        </div>
+
+        <div class="card is-interactive">
+          <span class="kicker">生態網狀交換模擬</span>
+          <h3 style="margin-bottom:var(--space-xs);">一顆蘋果如何串聯農夫、音樂家與氣象學家？</h3>
+          <p style="font-size:0.9375rem;color:var(--on-surface-variant);">依序點擊下方節點，重現德克斯在第二章向苔帽解釋的「社群共益循環」：</p>
+
+          <div class="cycle-nodes" id="cycleNodes"></div>
+
+          <div style="background:var(--background);padding:var(--space-md);border-radius:var(--rounded);margin-top:var(--space-sm);">
+            <span class="mono-tag" id="cycleTitle">循環解說</span>
+            <p id="cycleExplain" style="margin-top:var(--space-xs);font-size:0.9375rem;"></p>
+          </div>
+
+          <div style="margin-top:var(--space-lg);padding-top:var(--space-md);border-top:var(--border-soft);">
+            <span class="mono-tag">比較兩種體系面對「負債」的態度</span>
+            <div class="btn-row" style="margin-top:var(--space-sm);">
+              <button type="button" class="btn btn-secondary is-selected" id="debtPangaBtn" onclick="setDebtView('panga')">盤伽卵石制度</button>
+              <button type="button" class="btn btn-secondary" id="debtOldBtn" onclick="setDebtView('old')">舊世界資本邏輯</button>
+            </div>
+            <p id="debtCompareText" style="margin-top:var(--space-sm);font-size:0.9375rem;color:var(--on-surface-variant);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 4: BODY, REPAIR & ECOLOGICAL ETHICS ── -->
+    <section class="section-block reveal-item" id="ethics-section">
+      <div class="section-header">
+        <span class="kicker">第四部分・造物、身體與信仰</span>
+        <h2>當迴轉儀支架斷裂：生物塑膠、再製原件，以及與自然共處的兩種姿態</h2>
+        <p>在河域村落「凱特登岸地」，工匠勒羅伊能用各種生物材料為苔帽列印新零件；然而苔帽的選擇，卻意外觸及了「自我是否等同於身體組成」的本體論問題。</p>
+      </div>
+
+      <div class="material-grid">
+        <div class="material-list" id="materialList" role="listbox" aria-label="勒羅伊工坊的列印材質選擇"></div>
+
+        <div class="card is-interactive" id="materialDetailCard">
+          <span class="mono-tag" id="matTag">MATERIAL ANALYSIS</span>
+          <h3 id="matTitle" style="margin:var(--space-xs) 0 var(--space-sm);"></h3>
+          <p id="matSource"></p>
+          <div style="margin-top:var(--space-md);padding:var(--space-md);background:var(--background);border-radius:var(--rounded);">
+            <span class="mono-tag">苔帽與德克斯的思辨</span>
+            <p id="matPhilosophy" style="margin-top:var(--space-xs);font-size:0.9375rem;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-cards">
+        <div class="card">
+          <span class="kicker">海岸極簡聚落・艾弗里（Mx. Avery）</span>
+          <h3>「剝除多餘造物，方知世界原本的豐足」</h3>
+          <p style="margin-top:var(--space-sm);font-size:0.95rem;">
+            海岸住民在轉型期後戒除自動化與電力，擔心科技是一條退回工廠時代的滑坡。對艾弗里而言，沒有經歷過寒風破牆，便不懂得感謝堅固的壁壘；等待草莓熟成六個月，方知果實的甜美。即便如此，艾弗里仍帶著苔帽與德克斯坐上碼頭釣魚，並在魚離水窒息時，一同靜默送別一個生命。
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="kicker">本質論與阿拉萊教派・德克斯（Sibling Dex）</span>
+          <h3>「只要不傷及自然與他人，造物便值得歡迎」</h3>
+          <p style="margin-top:var(--space-sm);font-size:0.95rem;">
+            作為慰藉之神阿拉萊的信徒，德克斯坦承自己需要熱水澡、電熱水壺與防蟲藥膏。德克斯認為神明與宇宙奧秘無法被完全參透，人類應當打造適合自己的舒適生活——只是這個信條出現了裂縫：德克斯深信「每個人都值得安歇」，唯獨不允許自己不工作就享用美食與溫泉。
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="kicker">野生機器人視角・苔帽（Mosscap）</span>
+          <h3>「與博許的循環同行，不執著永生」</h3>
+          <p style="margin-top:var(--space-sm);font-size:0.95rem;">
+            覺醒後的機器人不拆解死去同伴的零件來延長壽命，而是任由軀殼分解、重組為下一代機器人。當資源有朝一日耗盡，他們便如同萬物一般迎向滅絕。因此苔帽拒絕用生物塑膠修補自己，只求熔化原本的斷裂處重印——「我在經歷上已與同類如此不同，不願連身體都成為異數。」
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 5: TWO CATEGORIES OF NEEDS & BIOLUMINESCENT FINALE ── -->
+    <section class="section-block reveal-item" id="needs-section">
+      <div class="section-header">
+        <span class="kicker">第五部分・提問的鏡像</span>
+        <h2>苔帽收集到的答案只分為兩類——直到爸爸西奧把問題反問回來</h2>
+        <p>離大城越來越近，兩人的腳踏車卻越踩越沉。因為一旦抵達大城，旅程便意味著結束。在無名海灘的最後一晚，他們終於拆解了彼此心底打結的問號。</p>
+      </div>
+
+      <div class="needs-columns">
+        <div class="card">
+          <span class="mono-tag">第一類回應 · 具體而微</span>
+          <h3 style="margin-top:var(--space-xs);">孤立且明確的日常修補</h3>
+          <p style="margin-top:var(--space-xs);font-size:0.9375rem;color:var(--on-surface-variant);">
+            盤伽人類的基本生存需求皆已滿足，當人們將問題理解為「眼前還缺什麼」時，答案往往落在具體的社區協作：
+          </p>
+          <ul class="needs-list">
+            <li>「我家的門有點漏風，需要修好。」</li>
+            <li>「我的腳踏車輪胎破了，需要補胎以便運送物資。」</li>
+            <li>「我家的淡水管線水壓不足。」</li>
+            <li>「我們需要為下一次河水氾濫做好更萬全的準備。」</li>
+            <li>「我需要幫忙寫數學作業。」（苔帽：這不在我的強項內）</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="mono-tag">第二類回應 · 形上與哲學</span>
+          <h3 style="margin-top:var(--space-xs);">讓人感到生命圓滿的無形之物</h3>
+          <p style="margin-top:var(--space-xs);font-size:0.9375rem;color:var(--on-surface-variant);">
+            另一半人則將問題視為「生命中不可或缺的滿足感」，即便他們早已擁有這些事物：
+          </p>
+          <ul class="needs-list is-ochre">
+            <li><strong>目標與意義（Purpose）</strong>——這也是德克斯深陷焦慮的核心來源。</li>
+            <li><strong>冒險（Adventure）</strong>——踏出熟悉邊界的衝動與好奇。</li>
+            <li><strong>陪伴（Companionship）</strong>——如同在沒有目的地的公路上，有人替你把浴巾提前掛在勾子上。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="finale-card" id="finaleCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-md);">
+          <div>
+            <span class="kicker">第六章終幕・無名海灘的藍光潮汐</span>
+            <h3 id="finaleHeading">「如果我們試著回答一個太龐大的問題，卻還沒回答最初那個小小的問題呢？」</h3>
+          </div>
+          <button type="button" class="btn btn-primary" id="tideToggleBtn" onclick="toggleNightTide()">
+            點亮夜光藻海浪
+          </button>
+        </div>
+
+        <p id="finaleText">
+          德克斯承認，自己總在茶桌前告訴陌生人「你不必靠勞動來換取休息，只要存在就已經足夠」，卻唯獨無法把這句信仰套用在自己身上。而苔帽也被德克斯父親西奧的反問困住：「那你個人需要什麼呢，苔帽？」兩位都在各自執念裡打轉的旅伴，終於發現答案其實早在旅途開始的那一刻就已經浮現——當他們還不知道終極答案時，彼此的陪伴本身就是最好的幫助。
+        </p>
+
+        <div class="wave-strip" id="waveStrip" aria-hidden="true">
+          <svg viewBox="0 0 600 64" width="100%" height="64" preserveAspectRatio="none">
+            <path d="M0,36 Q75,18 150,36 T300,36 T450,36 T600,36 L600,64 L0,64 Z" fill="var(--sea-biolum)" opacity="0.35" />
+            <path d="M0,44 Q90,26 180,44 T360,44 T540,44 T600,40 L600,64 L0,64 Z" fill="var(--sea-biolum-glow)" opacity="0.5" />
+            <circle cx="140" cy="40" r="3" fill="var(--sea-biolum-glow)" />
+            <circle cx="260" cy="34" r="2.5" fill="var(--sea-biolum-glow)" />
+            <circle cx="385" cy="42" r="3.5" fill="var(--sea-biolum-glow)" />
+            <circle cx="490" cy="36" r="2.5" fill="var(--sea-biolum-glow)" />
+          </svg>
+        </div>
+
+        <p id="finaleReveal" style="font-size:0.95rem;opacity:0.9;">
+          夜幕降臨後，在行星摩坦的弧形星環下，湧上岸的浪花閃爍起大片浮游植物的藍光。德克斯褪去衣物衝進冰涼的海水裡放聲大笑，苔帽緊隨其後。在這一刻，沒有人需要給出答案——那片即使無人見證也依然存在的奇景，已經接住了他們。
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <div>資料來源與內容依據：貝琪・錢伯斯（Becky Chambers）《A Prayer for the Crown-Shy》（2022），擷取自卷首〈六神箴言〉及第一章至第六章內容。</div>
+      <div>所有書中地名、人物對話、38 枚卵石帳本數據與世界觀設定均依原著節錄文本編撰，未另行杜撰情節。</div>
+    </footer>
+  </div>
+
+  <script>
+    // ══ DATA (Template literals for defensive JS) ══════════════════
+    const STEPS = [
+      {
+        stage: `STAGE 01 / 06 · 公路（The Highway）`,
+        biome: `荒野與文明的交界`,
+        pos: { x: 62, y: 72 },
+        lesson: `「造物讓人舒適地休息；而同行讓淋浴後的夜風多了一份溫柔。」`,
+        satchel: [`尚未擁有斜背包`],
+        title: `第一章・公路：從荒野回到奶油色鋪面`,
+        body: `離開荒野破敗的舊油路後，德克斯終於體會到人類發明房屋、肥皂與平整公路的意義。路旁豎著「往斯圖普 20 英里」的光滑路牌，苔帽對人類預先鋪設的路標感到新奇，卻也擔心旅途因此失去「美麗的意外」。夜晚紮營時，德克斯收到爆滿的衛星信箱邀請；而在他們淋浴忘記拿毛巾時，苔帽早已默默把毛巾掛好並煮起三豆燉湯。`,
+        quote: `「願阿拉萊賜予這個陪伴。」——德克斯在夜空下默默祈禱`
+      },
+      {
+        stage: `STAGE 02 / 06 · 林地（The Woodlands）`,
+        biome: `凱斯肯松林・斯圖普村`,
+        pos: { x: 182, y: 126 },
+        lesson: `「神龕不是為了神明，而是提醒我們停下來看清更大的循環。」`,
+        satchel: [`村莊地圖`, `手寫卵石紙條`, `掌上電腦`, `刺繡斜背包`],
+        title: `第二章・林地：樹樁神龕與三十八枚卵石`,
+        body: `在兩百歲的年輕凱斯肯松之間，矗立著工業時代砍伐剩下的千年巨樹樹樁與博許神龕。進入熱鬧歡迎「第一位機器人」的斯圖普村後，苔帽先是仰躺地上安撫大狗餅乾，接著問出「你們需要什麼？」，並欣然替村民修門、補胎、洗菜。晚上大家遞給它一張寫著「38 pebs」的紙條——這不是金錢，而是社群視它為「人」的證明。`,
+        quote: `「我擁有一張地圖、一張紙條和一台掌上電腦，我有三件私人物品了。」`
+      },
+      {
+        stage: `STAGE 03 / 06 · 河域（The Riverlands）`,
+        biome: `花邊尾河・凱特登岸地`,
+        pos: { x: 292, y: 190 },
+        lesson: `「你的身體同時是你，也不是你——在經驗與材質間保有自我。」`,
+        satchel: [`村莊地圖`, `手寫紙條`, `掌上電腦`, `斜背包`],
+        title: `第三章・河域：廢棄物重生的村莊與義肢思辨`,
+        body: `夏日悶熱的公路上，苔帽著迷於紫色香料李花與下載書籍，突然發現自己失去平衡——胸腔內一塊石油塑膠製的迴轉儀掛鉤斷裂了。面對「任由自身壞死」的野生慣例，德克斯帶著苔帽前往用舊輪胎與貨櫃打造而成的凱特登岸地，請巧手工匠勒羅伊重印零件。最終苔帽選擇將自己的斷裂原件熔化重製，不願因材質改變而與森林裡的同類疏離。`,
+        quote: `「我在經歷上已經與其他機器人如此不同，我不希望連身體也變得不一樣。」`
+      },
+      {
+        stage: `STAGE 04 / 06 · 海岸（The Coastlands）`,
+        biome: `船難邊緣（Shipwreck Margin）`,
+        pos: { x: 422, y: 226 },
+        lesson: `「不了解彼此時，恐懼容易化作排斥；而直視死亡需要溫柔。」`,
+        satchel: [`地圖`, `紙條`, `電腦`, `斜背包`, `雙筒望遠鏡`],
+        title: `第四章・海岸：緊閉的門窗與碼頭上的送別`,
+        body: `海岸村落抱持極簡反科技信念，看見電動水壺與金屬身軀的苔帽便紛紛拉上窗簾。唯有艾弗里邀請兩人下崖釣魚。當德克斯拉起一條銀色鏡背魚時，習慣野生捕食的苔帽卻沒有歡呼，而是伸出手指輕撫在空氣中窒息掙扎的魚鰓，直到生命平靜止息，讓德克斯與艾弗里也跟著低頭默禱。`,
+        quote: `「沒關係，我知道這很不公平。但沒關係的，很快就會過去了。」`
+      },
+      {
+        stage: `STAGE 05 / 06 · 灌木林（The Shrublands）`,
+        biome: `德克斯家族農場`,
+        pos: { x: 264, y: 284 },
+        lesson: `「樹梢知道何時停下向外延伸，好讓鄰近的生命得以茁壯。」`,
+        satchel: [`地圖`, `紙條`, `電腦`, `斜背包`, `望遠鏡`, `兩瓶櫻桃酒`],
+        title: `第五章・灌木林：樹冠羞避、家族擁抱與父親的反問`,
+        body: `前往德克斯家鄉的路上，苔帽指出頭頂「樹冠羞避」的奇景：明明生氣勃勃的樹冠，卻各自止步留下一道藍天邊界。在熱鬧的家族農場裡，苔帽抱起還不會說話的嬰兒夏洛特並為她留下照片。然而夜裡，父親西奧卻對苔帽提出反問：「那你個人究竟需要什麼？」與此同時，德克斯向家人隱瞞了當初出走荒野的真實原因。`,
+        quote: `「每棵樹都有自己的小島……在沒有接觸的地方，為彼此留出繁盛的空間。」`
+      },
+      {
+        stage: `STAGE 06 / 06 · 繞道（The Detour）`,
+        biome: `無名沙灘・夜光藻海潮`,
+        pos: { x: 128, y: 318 },
+        lesson: `「在搞懂終極答案之前，單純地『我們在一起』是否就已足夠？」`,
+        satchel: [`地圖`, `紙條`, `電腦`, `斜背包`, `望遠鏡`, `無盡的陪伴`],
+        title: `第六章・繞道：逃離大城終點線，遇見發光的海`,
+        body: `距離大城只剩半天車程，兩人卻同時陷入莫名的抗拒——因為抵達大城，代表這段旅途即將結束。他們轉入荒草蔓生的無名小海灘，撿漂流木升火、游泳、放風箏，終於在第四晚說出各自的心結：德克斯自責「若不服務他人就是寄生蟲」，苔帽困惑於無法回答自己的需求。直到夜海湧出浮游植物的藍光，兩人在浪潮裡赤腳狂奔，言語之外的答案已然顯現。`,
+        quote: `「大多數時候，你是我唯一覺得合理的事。……有你陪著，就已經很有幫助。」`
+      }
+    ];
+
+    const LEDGER_ITEMS = [
+      { task: `修好漏風的門扉`, account: `12–215735`, pebs: 12, note: `這位留著鬍子的村民其實村裡有人會修，但他一直沒開口。苔帽主動問起「你需要什麼」，讓他第一次把日常的小困擾說出口。` },
+      { task: `更換腳踏車破胎`, account: `8–980104`, pebs: 8, note: `交通工具恢復運作，讓貨運與往來重新暢通；在社群裡，修好一輛車等於幫助了整條路線上等待物資的人。` },
+      { task: `牆面油漆修補`, account: `7–910603`, pebs: 7, note: `苔帽提著油漆桶穿梭廣場，用機械手腕學習人類日常維護建築的細節，後方總跟著一群好奇的村民。` },
+      { task: `搬運沉重木料`, account: `4–331050`, pebs: 4, note: `德克斯曾一度擔心村民會像舊工廠那樣使喚機器人，但看到苔帽嘴角上揚、享受雙手觸碰生活物品的模樣，才放下了戒心。` },
+      { task: `清洗廚房蔬菜`, account: `5–732298`, pebs: 5, note: `這筆工作與孩子們幫忙洗菜一樣受到肯定——在盤伽，連孩童的微小勞動都會被平等地記上一筆卵石。` },
+      { task: `替大狗「餅乾」梳毛`, account: `2–495848`, pebs: 2, note: `一開始對陌生金屬生物狂吠的餅乾，在苔帽仰躺示弱、撓起脖子後成為好友，連帶替狗主人安撫了這場驚嚇。` }
+    ];
+
+    const CYCLE_STEPS = [
+      {
+        title: `1. 向農夫領取一顆蘋果`,
+        delta: `苔帽帳戶：-1 peb`,
+        text: `苔帽（假設能吃蘋果）從農夫手中接過一顆蘋果，並轉出 1 枚卵石。這並不代表虧欠農夫本人，而是因為「農夫為群體生產了食物」。負債沒有任何懲罰。`
+      },
+      {
+        title: `2. 音樂家在廣場演奏`,
+        delta: `音樂家：+10 pebs（淨額 +9）`,
+        text: `為了填補負數餘額並為社群帶來價值，主角轉為在城鎮廣場演奏音樂。五位聽眾每人給予 2 枚卵石，社區給予了文化與情緒慰藉同等真實的回饋。`
+      },
+      {
+        title: `3. 通訊塔技師聽曲歇息`,
+        delta: `精力恢復・設備維護`,
+        text: `原本疲憊的通訊技師在廣場停下腳步聆聽音樂，獲得了休息與繼續工作的動力，進而去修好村莊的衛星通訊塔。`
+      },
+      {
+        title: `4. 氣象學家傳遞準確預報`,
+        delta: `資訊流通・降低風險`,
+        text: `修好的通訊塔讓氣象學家得以順利發出精準的天氣預報，使整個聚落能夠提前因應雨水與霜凍變化。`
+      },
+      {
+        title: `5. 農夫依據預報種出更多蘋果`,
+        delta: `整體社群受益閉環`,
+        text: `農夫獲得了更準確的耕作時機，種出更豐盛的蘋果。在盤伽大陸，所有交換最終都不是一對一的物物交易，而是流經整個社群的相互滋養。`
+      }
+    ];
+
+    const MATERIALS = [
+      {
+        name: `酪蛋白塑膠（Casein）`,
+        badge: `動物源性`,
+        source: `由牛乳或骨骼製成的生物塑膠，韌性與強度極為接近苔帽體內原有的零件。`,
+        philosophy: `苔帽立刻停住：「牛隻快樂嗎？受照顧嗎？」而且「我永遠不會知道我該向哪一頭牛道謝。」如果無法認識並感謝材料的來源，這份修復就缺少了與世界的連結。`
+      },
+      {
+        name: `果膠塑膠（Pectin）`,
+        badge: `植物源性`,
+        source: `勒羅伊特別指出，工坊裡的果膠來自「十字路口」的柑橘農場（與德克斯胸前的阿拉萊小熊吊墜材質相同）。`,
+        philosophy: `勒羅伊笑問：「你怎麼知道柑橘樹快不快樂？」苔帽讚嘆這或許是「成為自然學生」的奇妙方式，卻仍猶豫：一旦體內有了能生物分解的材質，自己是否不再是純粹的機器人？`
+      },
+      {
+        name: `幾丁質 / 糖 / 藻類塑膠`,
+        badge: `多元生物源`,
+        source: `可依需求調控柔韌或堅硬，且最終都能回歸盤伽的自然土壤循環。`,
+        philosophy: `苔帽敏銳地道出合成與有機的差異：「一切材料都源於盤伽，但當人類把物質改造成自然無法回收的形態，它就退出了循環——就像我一樣，是個觀察者，而非參與者。」`
+      },
+      {
+        name: `熔解重印原石油塑膠（苔帽的最終決定）`,
+        badge: `自我延續`,
+        source: `勒羅伊花更長的時間研磨、安全處理這塊來自工廠時代的老舊石油塑膠，再用掃描模板一比一重新列印出完整掛鉤。`,
+        philosophy: `「我在經歷上已經做過太多其他機器人沒做過的事——搭快艇、玩貓、擁有斜背包。我不希望連身體的本質都與同類分開。」這個選擇讓德克斯深深感動，也見證了義肢如何關乎自我認同。`
+      }
+    ];
+
+    // ══ STATE & SCROLLYTELLING ════════════════════════════════════
+    let currentStep = 0;
+    let canopyBuffer = 65;
+    let canopyWind = 35;
+    let canopyMode = 'ecology';
+    let canopyAnimId = null;
+    let canopyPhase = 0;
+    let treeSeeds = [];
+    let isNightTide = false;
+
+    function buildSteps() {
+      const stepsEl = document.getElementById('steps');
+      if (!stepsEl) return;
+      stepsEl.innerHTML = STEPS.map((s, i) => `
+        <div class="step" data-step="${i}" id="step-card-${i}">
+          <div class="step-card">
+            <div class="step-idx">${s.stage}</div>
+            <h3>${s.title}</h3>
+            <p>${s.body}</p>
+            <div class="step-quote">${s.quote}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderGraphic(i) {
+      const s = STEPS[i];
+      if (!s) return;
+      currentStep = i;
+
+      const stageTag = document.getElementById('mapStageTag');
+      const biomeBadge = document.getElementById('mapBiomeBadge');
+      const lessonEl = document.getElementById('mapLesson');
+      const satchelEl = document.getElementById('mapSatchel');
+      const pulseEl = document.getElementById('activePulse');
+
+      if (stageTag) stageTag.textContent = s.stage;
+      if (biomeBadge) biomeBadge.textContent = s.biome;
+      if (lessonEl) lessonEl.textContent = s.lesson;
+      if (satchelEl) {
+        satchelEl.innerHTML = s.satchel.map((item, idx) =>
+          `<span class="tag-pill ${idx === s.satchel.length - 1 ? 'is-green' : ''}">${item}</span>`
+        ).join('');
+      }
+      if (pulseEl) {
+        pulseEl.setAttribute('cx', s.pos.x);
+        pulseEl.setAttribute('cy', s.pos.y);
+      }
+
+      for (let k = 0; k < STEPS.length; k++) {
+        const seg = document.getElementById(`seg${k}`);
+        if (seg) {
+          seg.style.opacity = k <= i ? '1' : '0.12';
+        }
+        const node = document.getElementById(`node${k}`);
+        if (node) {
+          const circle = node.querySelector('circle');
+          if (circle) {
+            if (k === i) {
+              circle.setAttribute('fill', k === 5 ? 'var(--tertiary)' : 'var(--primary)');
+              circle.setAttribute('r', '13');
+            } else if (k < i) {
+              circle.setAttribute('fill', 'var(--primary-container)');
+              circle.setAttribute('r', '10');
+            } else {
+              circle.setAttribute('fill', 'var(--surface-container-low)');
+              circle.setAttribute('r', '10');
+            }
+          }
+        }
+      }
+    }
+
+    function activateStep(i) {
+      const nodes = document.querySelectorAll('.scrolly .step');
+      nodes.forEach((n) => n.classList.remove('is-active'));
+      if (nodes[i]) nodes[i].classList.add('is-active');
+      renderGraphic(i);
+    }
+
+    function jumpToStep(i) {
+      const target = document.getElementById(`step-card-${i}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      activateStep(i);
+    }
+
+    // ══ CROWN SHYNESS SIMULATOR (CANVAS) ══════════════════════════
+    function cssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function initCanopyTrees() {
+      treeSeeds = [
+        { rx: 0.16, ry: 0.24, baseR: 0.15, hue: '--primary', points: 11, phase: 0.1 },
+        { rx: 0.42, ry: 0.21, baseR: 0.16, hue: '--leaf-mid', points: 13, phase: 1.4 },
+        { rx: 0.72, ry: 0.23, baseR: 0.17, hue: '--primary', points: 12, phase: 2.3 },
+        { rx: 0.26, ry: 0.56, baseR: 0.18, hue: '--leaf-mid', points: 14, phase: 3.1 },
+        { rx: 0.56, ry: 0.53, baseR: 0.17, hue: '--primary', points: 12, phase: 4.2 },
+        { rx: 0.84, ry: 0.56, baseR: 0.15, hue: '--bark-dark', points: 11, phase: 5.0 },
+        { rx: 0.14, ry: 0.83, baseR: 0.14, hue: '--leaf-mid', points: 10, phase: 0.8 },
+        { rx: 0.45, ry: 0.85, baseR: 0.16, hue: '--primary', points: 12, phase: 2.9 },
+        { rx: 0.76, ry: 0.85, baseR: 0.15, hue: '--leaf-mid', points: 11, phase: 3.7 }
+      ];
+    }
+
+    function drawCanopyFrame() {
+      const canvas = document.getElementById('canopyCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth || 600;
+      const h = canvas.clientHeight || 360;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // Sky background (visible through crown-shy gaps)
+      ctx.fillStyle = cssToken('--sky-canopy');
+      ctx.fillRect(0, 0, w, h);
+
+      // Warm sunlight glow filtered by canopy
+      const sunAlpha = 0.08 + (canopyBuffer / 100) * 0.25;
+      ctx.save();
+      ctx.globalAlpha = sunAlpha;
+      ctx.fillStyle = cssToken('--tertiary-container');
+      ctx.beginPath();
+      ctx.arc(w * 0.5, h * 0.48, Math.min(w, h) * 0.46, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Scale factor: 0 buffer = overlapping (+22%), 100 buffer = wide shy gap (-26%)
+      const scaleMult = 1.24 - (canopyBuffer / 100) * 0.52;
+      const swayAmp = (canopyWind / 100) * 6;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const activeAmp = reducedMotion ? 0 : swayAmp;
+
+      treeSeeds.forEach((t, idx) => {
+        const cx = t.rx * w + Math.sin(canopyPhase + t.phase) * activeAmp;
+        const cy = t.ry * h + Math.cos(canopyPhase * 0.8 + t.phase) * activeAmp * 0.7;
+        const rad = Math.min(w, h) * t.baseR * scaleMult;
+
+        // Draw organic polygonal tree crown looking straight up from forest floor
+        ctx.fillStyle = idx === 5 ? cssToken('--primary') : cssToken(t.hue);
+        ctx.beginPath();
+        for (let p = 0; p < t.points; p++) {
+          const angle = (p / t.points) * Math.PI * 2;
+          const jitter = 0.86 + 0.14 * Math.sin(p * 3.1 + t.phase);
+          const px = cx + Math.cos(angle) * rad * jitter;
+          const py = cy + Math.sin(angle) * rad * jitter;
+          if (p === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // Subtle inner branch ribs
+        ctx.strokeStyle = cssToken('--on-primary-container');
+        ctx.globalAlpha = 0.22;
+        ctx.lineWidth = 1.2;
+        for (let b = 0; b < 5; b++) {
+          const ba = (b / 5) * Math.PI * 2 + t.phase;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(ba) * rad * 0.78, cy + Math.sin(ba) * rad * 0.78);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        // Label in metaphor mode
+        if (canopyMode === 'metaphor' && (idx === 1 || idx === 4)) {
+          ctx.fillStyle = cssToken('--on-primary');
+          ctx.font = `600 12px ${cssToken('--font-body')}`;
+          ctx.textAlign = 'center';
+          const tag = idx === 1 ? `苔帽的探索領域` : `德克斯的休憩界線`;
+          ctx.fillText(tag, cx, cy + 4);
+        }
+      });
+
+      if (canopyMode === 'metaphor') {
+        ctx.fillStyle = cssToken('--on-surface');
+        ctx.font = `700 12px ${cssToken('--font-body')}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(
+          canopyBuffer >= 45 ? `留出藍天邊界，互不侵蝕卻彼此支撐` : `邊界過度壓縮，樹冠糾結與倦怠隨之而來`,
+          w * 0.5,
+          h - 14
+        );
+      }
+
+      ctx.restore();
+    }
+
+    function loopCanopy() {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion) {
+        canopyPhase += 0.015 + (canopyWind / 100) * 0.03;
+      }
+      drawCanopyFrame();
+      if (!reducedMotion) {
+        canopyAnimId = requestAnimationFrame(loopCanopy);
+      }
+    }
+
+    function updateCanopyReadout() {
+      const bufferEl = document.getElementById('bufferVal');
+      const windEl = document.getElementById('windVal');
+      const skyEl = document.getElementById('skyGapStat');
+      const lightEl = document.getElementById('lightStat');
+      const modeLabelEl = document.getElementById('canopyModeLabel');
+      const captionEl = document.getElementById('canopyCaption');
+
+      if (bufferEl) bufferEl.textContent = `${canopyBuffer}%`;
+      if (windEl) windEl.textContent = `${canopyWind}%`;
+
+      const skyPct = Math.round(6 + (canopyBuffer / 100) * 42);
+      const lightPct = Math.round(18 + (canopyBuffer / 100) * 70);
+      if (skyEl) skyEl.textContent = `${skyPct}%`;
+      if (lightEl) lightEl.textContent = `${lightPct}%`;
+
+      if (modeLabelEl && captionEl) {
+        if (canopyMode === 'ecology') {
+          modeLabelEl.textContent = `奧秘之神薩瑪法的生態筆記`;
+          if (canopyBuffer < 30) {
+            captionEl.textContent = `當禮讓間距過小，樹梢彼此摩擦、遮蔽光線並增加病害傳播風險；林下幼苗幾乎得不到日照。`;
+          } else if (canopyBuffer <= 75) {
+            captionEl.textContent = `這正是書中描繪的「樹冠羞避」：每棵樹依舊繁茂飽滿，卻懂得在適當時刻止步，讓陽光能穿透藍天縫隙灑落森林地面。`;
+          } else {
+            captionEl.textContent = `間距拉得極寬時，雖然陽光充沛，但群落也少了彼此擋風的鄰近感——正如苔帽所言，認識樹木並不急於一時。`;
+          }
+        } else {
+          modeLabelEl.textContent = `德克斯與苔帽的關係隱喻`;
+          if (canopyBuffer < 30) {
+            captionEl.textContent = `過度承擔他人的期待、強迫自己不停泡茶服務，就像失去邊界的樹冠：德克斯把自己逼到枯竭，卻還以為不這樣做就是自私。`;
+          } else if (canopyBuffer <= 75) {
+            captionEl.textContent = `「我們不必把彼此塞滿所有空隙。」德克斯陪伴苔帽，卻不扮演它的監護人；兩人各自保有獨立空間，卻比任何時候都更踏實。`;
+          } else {
+            captionEl.textContent = `在海岸村落或剛相識時，過大的防備與距離會讓人孤立；但溫柔的邊界感，總會邀請真正的理解走進來。`;
+          }
+        }
+      }
+      drawCanopyFrame();
+    }
+
+    function updateCanopyFromSlider(val) {
+      canopyBuffer = Number(val);
+      updateCanopyReadout();
+    }
+
+    function updateWindFromSlider(val) {
+      canopyWind = Number(val);
+      updateCanopyReadout();
+    }
+
+    function setCanopyMode(mode) {
+      canopyMode = mode;
+      const ecoBtn = document.getElementById('modeEcologyBtn');
+      const metBtn = document.getElementById('modeMetaphorBtn');
+      if (ecoBtn) ecoBtn.classList.toggle('is-selected', mode === 'ecology');
+      if (metBtn) metBtn.classList.toggle('is-selected', mode === 'metaphor');
+      updateCanopyReadout();
+    }
+
+    // ══ PEBS LEDGER & CYCLE ═══════════════════════════════════════
+    function selectLedger(idx) {
+      const rows = document.querySelectorAll('.ledger-row');
+      rows.forEach((r, i) => r.classList.toggle('is-selected', i === idx));
+      const detail = document.getElementById('ledgerDetail');
+      const item = LEDGER_ITEMS[idx];
+      if (detail && item) {
+        detail.innerHTML = `<strong style="color:var(--tertiary);">${item.task}（+${item.pebs} pebs）</strong><p style="margin-top:var(--space-xs);">${item.note}</p>`;
+      }
+    }
+
+    function buildLedger() {
+      const body = document.getElementById('ledgerBody');
+      if (!body) return;
+      body.innerHTML = LEDGER_ITEMS.map((it, idx) => `
+        <tr class="ledger-row ${idx === 0 ? 'is-selected' : ''}" onclick="selectLedger(${idx})" tabindex="0" role="button">
+          <td>${it.task}</td>
+          <td class="mono-tag">${it.account}</td>
+          <td class="ledger-num">+${it.pebs}</td>
+        </tr>
+      `).join('');
+      selectLedger(0);
+    }
+
+    function selectCycleStep(idx) {
+      const btns = document.querySelectorAll('.cycle-btn');
+      btns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
+      const titleEl = document.getElementById('cycleTitle');
+      const explainEl = document.getElementById('cycleExplain');
+      const step = CYCLE_STEPS[idx];
+      if (titleEl && explainEl && step) {
+        titleEl.textContent = `${step.title} · ${step.delta}`;
+        explainEl.textContent = step.text;
+      }
+    }
+
+    function buildCycle() {
+      const wrap = document.getElementById('cycleNodes');
+      if (!wrap) return;
+      wrap.innerHTML = CYCLE_STEPS.map((c, idx) => `
+        <button type="button" class="cycle-btn ${idx === 0 ? 'is-active' : ''}" onclick="selectCycleStep(${idx})">
+          <span>${c.title}</span>
+          <span class="mono-tag">${c.delta}</span>
+        </button>
+      `).join('');
+      selectCycleStep(0);
+    }
+
+    function setDebtView(mode) {
+      const pangaBtn = document.getElementById('debtPangaBtn');
+      const oldBtn = document.getElementById('debtOldBtn');
+      const textEl = document.getElementById('debtCompareText');
+      if (pangaBtn) pangaBtn.classList.toggle('is-selected', mode === 'panga');
+      if (oldBtn) oldBtn.classList.toggle('is-selected', mode === 'old');
+      if (!textEl) return;
+
+      if (mode === 'panga') {
+        textEl.textContent = `因為餘額全部公開，當朋友的帳戶出現巨大的負值時，沒有人會剝奪他的食物或暖氣——相反地，那代表他「可能生病了、卡住了，或需要大家暫時扶他一把」，德克斯說：「如果看見朋友的數字深陷赤字，我一定會主動去關心他。」`;
+      } else {
+        textEl.textContent = `德克斯從歷史課學到的舊時代「金錢／資本」邏輯是懲罰性的：沒有正確的數字就可能無法獲得基本生活與慰藉。而德克斯在溫泉裡自責「還沒工作就不配泡湯」，正是殘留在心理層面的匱乏焦慮。`;
+      }
+    }
+
+    // ══ FAB SHACK MATERIALS ═══════════════════════════════════════
+    function selectMaterial(idx) {
+      const btns = document.querySelectorAll('.mat-btn');
+      btns.forEach((b, i) => b.classList.toggle('is-selected', i === idx));
+      const m = MATERIALS[idx];
+      if (!m) return;
+      const tag = document.getElementById('matTag');
+      const title = document.getElementById('matTitle');
+      const src = document.getElementById('matSource');
+      const phil = document.getElementById('matPhilosophy');
+      if (tag) tag.textContent = `FAB SHACK SPECIMEN · ${m.badge}`;
+      if (title) title.textContent = m.name;
+      if (src) src.textContent = m.source;
+      if (phil) phil.textContent = m.philosophy;
+    }
+
+    function buildMaterials() {
+      const list = document.getElementById('materialList');
+      if (!list) return;
+      list.innerHTML = MATERIALS.map((m, idx) => `
+        <button type="button" class="mat-btn ${idx === 3 ? 'is-selected' : ''}" onclick="selectMaterial(${idx})">
+          <span style="font-weight:700;">${m.name}</span>
+          <span class="tag-pill">${m.badge}</span>
+        </button>
+      `).join('');
+      selectMaterial(3);
+    }
+
+    // ══ FINALE TIDE TOGGLE ════════════════════════════════════════
+    function toggleNightTide() {
+      isNightTide = !isNightTide;
+      const card = document.getElementById('finaleCard');
+      const btn = document.getElementById('tideToggleBtn');
+      if (card) card.classList.toggle('is-night', isNightTide);
+      if (btn) btn.textContent = isNightTide ? `回到黃昏沙灘` : `點亮夜光藻海浪`;
+    }
+
+    // ══ INIT ══════════════════════════════════════════════════════
+    document.addEventListener('DOMContentLoaded', () => {
+      buildSteps();
+      buildLedger();
+      buildCycle();
+      buildMaterials();
+      setDebtView('panga');
+
+      initCanopyTrees();
+      updateCanopyReadout();
+      loopCanopy();
+
+      // Keyboard support for role="button" SVG nodes and ledger rows
+      document.querySelectorAll('.map-node').forEach((node, idx) => {
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            jumpToStep(idx);
+          }
+        });
+      });
+      document.querySelectorAll('.ledger-row').forEach((row, idx) => {
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectLedger(idx);
+          }
+        });
+      });
+
+      // Always render initial step unconditionally
+      activateStep(0);
+
+      // Sticky scrollytelling engine (Scrollama + IO fallback)
+      const stepNodes = document.querySelectorAll('.scrolly .step');
+      if (window.scrollama && stepNodes.length) {
+        const sc = scrollama();
+        sc.setup({ step: '.scrolly .step', offset: 0.55 })
+          .onStepEnter(({ index }) => activateStep(index));
+        window.addEventListener('resize', () => {
+          sc.resize();
+          drawCanopyFrame();
+        });
+      } else {
+        const ioStep = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              const idx = Number(e.target.dataset.step);
+              if (!Number.isNaN(idx)) activateStep(idx);
+            }
+          });
+        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+        stepNodes.forEach((n) => ioStep.observe(n));
+        window.addEventListener('resize', drawCanopyFrame);
+      }
+
+      // One-shot section reveals
+      const revealEls = document.querySelectorAll('.reveal-item');
+      const ioReveal = new IntersectionObserver((entries, obs) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-visible');
+          obs.unobserve(e.target);
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach((el) => ioReveal.observe(el));
+    });
+  </script>
+</body>
+</html>
