@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>荒野構築的聖詠 — 潘加的茶香、機械覺醒與存在之輕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Traditional Chinese + Kiln Mincho & Mono) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.12em;
+
+      /* Shared tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout wrapper — overflow-x: clip preserves sticky scrollytelling */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+    .label-latin {
+      text-transform: uppercase;
+    }
+    .muted { color: var(--on-surface-variant); }
+
+    /* Kiln Defining Treatment 1: Vertical Cinnabar Seal Stamp */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.2em;
+      padding: var(--space-sm) 0.375rem;
+      writing-mode: vertical-rl;
+      line-height: 1.25;
+      align-self: start;
+      user-select: none;
+    }
+
+    /* Kiln Defining Treatment 2: Washi-stone panels with 2px sumi left spine */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    /* Hero / Title Block */
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-sm);
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 54ch;
+    }
+    .hero-lede {
+      margin-top: var(--space-lg);
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+    }
+    .specimen-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    /* Major Sections */
+    .section {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--rule-linen);
+    }
+    .section-header {
+      margin-bottom: var(--space-xl);
+      max-width: 68ch;
+    }
+    .section-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.24;
+      margin-bottom: var(--space-sm);
+    }
+    .section-sub {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* Buttons (Kiln: 2px radius, sumi primary, linen outline secondary) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+    .btn:active {
+      background: var(--surface-container);
+    }
+    .btn.is-active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Section 1: Pantheon & Sect Explorer */
+    .pantheon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .sanctum-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .sanctum-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .gods-group-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+    .gods-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .god-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .god-btn:hover {
+      background: var(--surface-container);
+    }
+    .god-btn.is-selected {
+      background: var(--surface-container);
+      box-shadow: inset 3px 0 0 var(--tertiary);
+    }
+    .god-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--secondary);
+    }
+    .god-btn.is-selected .god-icon {
+      color: var(--tertiary);
+    }
+    .god-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+    .god-domain {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    .sect-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+    .sect-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .sect-chip:hover { background: var(--surface-container); }
+    .sect-chip.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .detail-pane {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .insights-quote {
+      background: var(--surface-container);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    .insights-quote cite {
+      display: block;
+      font-style: normal;
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      font-family: var(--font-body);
+    }
+
+    /* Section 2: Scrollytelling PIN CORE */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 16vh 0 28vh;
+    }
+    .step {
+      min-height: 72vh;
+      display: grid;
+      align-content: center;
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      opacity: 0.42;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .step-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--secondary);
+    }
+    .step-card h3 {
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      line-height: 1.3;
+      margin-bottom: var(--space-sm);
+    }
+    .step-card p {
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--on-surface);
+    }
+    .step-excerpt {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      font-family: var(--font-headline);
+      font-size: 0.92rem;
+      color: var(--secondary);
+      line-height: 1.6;
+    }
+
+    /* Route Map Card inside sticky figure */
+    .route-board {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .route-board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .route-svg-wrap {
+      width: 100%;
+      min-height: 300px;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .route-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .route-telemetry {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .telemetry-cell {
+      background: var(--background);
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .telemetry-cell .t-k {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .telemetry-cell .t-v {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+    .route-nav-pills {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .route-dot-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .route-dot-btn:hover { background: var(--surface-container); }
+    .route-dot-btn.is-current {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Section 3: Tea Monk Apothecary */
+    .tea-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .visitor-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .visitor-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .visitor-btn:hover { background: var(--surface-container); }
+    .visitor-btn.is-selected {
+      background: var(--surface-container);
+      box-shadow: inset 3px 0 0 var(--outline);
+    }
+    .visitor-btn .v-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+    .visitor-btn .v-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 2px 0;
+    }
+    .visitor-btn .v-summary {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .tea-prescription {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .tea-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+    .steep-meter {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .steep-stat {
+      background: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .steep-stat .s-k {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .steep-stat .s-v {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+    .tea-brewing-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+    .steep-progress-track {
+      flex: 1 1 180px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .steep-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .tea-outcome-box {
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* Section 4: Mosscap Anatomy & Philosophical Paradox */
+    .mosscap-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .anatomy-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .anatomy-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .paradox-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-xl);
+      font-size: 0.9375rem;
+    }
+    .paradox-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      font-weight: 500;
+    }
+    .paradox-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .paradox-table tr:last-child td {
+      border-bottom: var(--rule-sumi);
+    }
+
+    /* Section 5: Finale & Epilogue */
+    .epilogue {
+      padding: var(--space-2xl) 0 var(--space-3xl);
+    }
+    .epilogue-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      max-width: 72ch;
+    }
+    .epilogue-quote {
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.55rem);
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+    .sources-note {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Scroll-triggered in-flow reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 880px) {
+      .pantheon-grid,
+      .tea-workbench,
+      .mosscap-grid {
+        grid-template-columns: 1fr;
+      }
+      .scrolly {
+        grid-template-columns: 1fr;
+      }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 44vh;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--background);
+        border-bottom: var(--rule-linen);
+      }
+      .steps {
+        padding: var(--space-lg) 0 var(--space-xl);
+      }
+      .step {
+        min-height: 52vh;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .hero-top { grid-template-columns: 1fr auto; gap: var(--space-md); }
+      .specimen-strip,
+      .gods-row,
+      .route-telemetry,
+      .steep-meter {
+        grid-template-columns: 1fr;
+      }
+      .epilogue-card { padding: var(--space-lg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Title Block -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker">潘加紀行手稿・轉型時代後的溫柔寓言</div>
+          <h1 class="display">荒野構築的聖詠</h1>
+          <p class="subhead-moss">在一個早已達成生態平衡的世界裡，為什麼我們仍對「人生目標」感到疲憊？</p>
+          <p class="hero-lede">
+            在月亮潘加（Panga），機器人兩百年前獲得了意識，卻拒絕成為人類公民，轉身走入未曾被設計的荒野。人類因此徹底重塑了文明，將一半的大陸歸還給自然。然而，全潘加最受敬重的茶僧戴克斯修士，卻在日復一日的完美生活裡醒來，只覺得內心空洞——直到他騎著牛力單車駛入封閉的舊油路，遇見了第五代「野造」機器人：斑點苔冠。
+          </p>
+        </div>
+        <div class="seal-stamp" aria-label="野造詩篇 潘加紀行">野造詩篇・潘加</div>
+      </div>
+
+      <div class="specimen-strip">
+        <div class="washi-card">
+          <div class="label label-latin">CONTINENT SPLIT</div>
+          <div class="value">50% / 50%</div>
+          <div class="note">轉型時代大陸分割協定：單一物種佔有一半土地，另一半歸還荒野與數十萬物種。</div>
+        </div>
+        <div class="washi-card">
+          <div class="label label-latin">WILD-BUILT LINEAGE</div>
+          <div class="value">第 5 代重組</div>
+          <div class="note">斑點苔冠捨棄永生修復，由十六具工廠時代原始機體拆解循環而生。</div>
+        </div>
+        <div class="washi-card">
+          <div class="label label-latin">SILENCE BROKEN</div>
+          <div class="value">200 年後重逢</div>
+          <div class="note">自《別離承諾》後，人類與荒野機器人在凱斯肯森林營火旁的第一次正式對話。</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section I: Pantheon & Theology -->
+    <section class="section reveal" id="sec-pantheon">
+      <div class="section-header">
+        <div class="section-index">壹・世界觀與六神譜系</div>
+        <h2 class="section-title">工廠時代終結後，潘加人如何理解神祇與機械覺醒？</h2>
+        <p class="section-sub">從鹿眉隱修院的六神聖所結構，看見「自然法則」與「人類慰藉」之間的張力。</p>
+      </div>
+
+      <div class="pantheon-grid">
+        <div class="sanctum-panel">
+          <div class="sanctum-caption">
+            <span class="label">聖所建築配置與六神圖騰</span>
+            <span class="muted" style="font-size: 0.8125rem;">點選神祇或教派以查看詳情</span>
+          </div>
+
+          <div class="gods-group-label">親代神祇（Parent Gods）— 宇宙運作的絕對法則，構成聖所大廳的物理空間</div>
+          <div class="gods-row">
+            <button type="button" class="god-btn is-selected" data-god="bosh" onclick="selectGod('bosh')">
+              <svg class="god-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" />
+              </svg>
+              <span class="god-name">博什 (Bosh)</span>
+              <span class="god-domain">循環之神・生與死</span>
+            </button>
+
+            <button type="button" class="god-btn" data-god="grylom" onclick="selectGod('grylom')">
+              <svg class="god-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <polygon points="12,4 21,19 3,19" />
+              </svg>
+              <span class="god-name">格里洛姆 (Grylom)</span>
+              <span class="god-domain">無生命之神・岩水氣</span>
+            </button>
+
+            <button type="button" class="god-btn" data-god="trikilli" onclick="selectGod('trikilli')">
+              <svg class="god-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <line x1="12" y1="3" x2="12" y2="21" />
+              </svg>
+              <span class="god-name">特里基利 (Trikilli)</span>
+              <span class="god-domain">絲線之神・物理化學</span>
+            </button>
+          </div>
+
+          <div class="gods-group-label">子代神祇（Child Gods）— 靈感與慰藉的源頭，對應隱修院的三扇木門</div>
+          <div class="gods-row">
+            <button type="button" class="god-btn" data-god="samafar" onclick="selectGod('samafar')">
+              <svg class="god-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M4 16c4-6 8-8 16-10-2 7-6 11-12 12l-4 2z" />
+              </svg>
+              <span class="god-name">薩瑪法 (Samafar)</span>
+              <span class="god-domain">奧秘之神・太陽鳥</span>
+            </button>
+
+            <button type="button" class="god-btn" data-god="chal" onclick="selectGod('chal')">
+              <svg class="god-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <ellipse cx="12" cy="13" rx="5" ry="6" />
+                <path d="M7 10c-3-2-3-5 0-5 2 0 4 2 5 5M17 10c3-2 3-5 0-5-2 0-4 2-5 5" />
+              </svg>
+              <span class="god-name">查爾 (Chal)</span>
+              <span class="god-domain">構造之神・糖蜂</span>
+            </button>
+
+            <button type="button" class="god-btn" data-god="allalae" onclick="selectGod('allalae')">
+              <svg class="god-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="7" cy="7" r="2.2" />
+                <circle cx="17" cy="7" r="2.2" />
+                <circle cx="12" cy="13" r="6" />
+              </svg>
+              <span class="god-name">阿拉萊 (Allalae)</span>
+              <span class="god-domain">小確幸之神・夏日熊</span>
+            </button>
+          </div>
+
+          <div class="sect-tabs" role="group" aria-label="神學教派對機械覺醒的詮釋">
+            <button type="button" class="sect-chip is-selected" data-sect="cosmites" onclick="selectSect('cosmites')">宇宙派 (Cosmites)</button>
+            <button type="button" class="sect-chip" data-sect="ecologians" onclick="selectSect('ecologians')">生態派 (Ecologians)</button>
+            <button type="button" class="sect-chip" data-sect="charismists" onclick="selectSect('charismists')">魅力派 (Charismists)</button>
+            <button type="button" class="sect-chip" data-sect="essentialists" onclick="selectSect('essentialists')">本質派 (Essentialists)</button>
+          </div>
+        </div>
+
+        <div class="detail-pane">
+          <div class="washi-card" id="god-detail-card">
+            <div class="label" id="god-detail-kicker">親代神祇・循環之神</div>
+            <h3 id="god-detail-title" style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.375rem;">博什 (Bosh) — 完美圓球</h3>
+            <p id="god-detail-body" style="font-size: 0.96rem;">
+              掌管一切生死與有機循環。在鹿眉隱修院中，博什不以神龕形式出現，而是化作環繞火塘的圓形水生魚菜共生池——魚兒供給養分，植物過濾灰水，生死與流轉構成房間本身的輪廓。
+            </p>
+            <div class="note" id="god-detail-note" style="margin-top: var(--space-sm);">隱修院空間象徵：圓形水道與魚菜共生循環</div>
+          </div>
+
+          <div class="washi-card" style="border-left-color: var(--tertiary);" id="sect-detail-card">
+            <div class="label" id="sect-detail-kicker">關於「機器人覺醒」的神學辯論</div>
+            <h3 id="sect-detail-title" style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.15rem;">宇宙派觀點：查爾收回了玩具</h3>
+            <p id="sect-detail-body" style="font-size: 0.9375rem;">
+              宇宙派認為勤勞即是美德，工具的本義是「輔助」人類體力與心智，而非徹底取代人力。當工廠一天二十小時運轉卻不見一雙人手，構造之神查爾便介入干預——在我們被異化的工具毀滅前，收回了玩具。
+            </p>
+          </div>
+
+          <blockquote class="insights-quote">
+            「缺乏構造，便無從解開奧秘；不通曉奧秘，構造終將失敗。這些追尋塑造了我們，但若缺少慰藉，你將沒有力量維繫這兩者。」
+            <cite>——《洞見錄》(The Insights)，刻於戴克斯茶車背後的銘言「找到兼具兩者的力量」</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section II: Scrollytelling Journey -->
+    <section class="section" id="sec-journey">
+      <div class="section-header">
+        <div class="section-index">貳・七站橫越之旅（滾動互動敘事）</div>
+        <h2 class="section-title">從大城的屋頂花園，走向尋找「雲蟋蟀」的荒野山巔</h2>
+        <p class="section-sub">隨著頁面捲動，觀察戴克斯與斑點苔冠如何從人類設計的秩序走入無人修繕的森林。</p>
+      </div>
+
+      <div class="scrolly">
+        <figure class="scrolly-graphic" aria-label="潘加旅程地形與狀態演進圖">
+          <div class="route-board">
+            <div class="route-board-head">
+              <div>
+                <div class="label" id="route-stage-label">第 1 / 7 站・大城草甸窟修道院</div>
+                <strong id="route-stage-title" style="font-family: var(--font-headline); font-size: 1.15rem;">屋頂花園裡的缺失音景</strong>
+              </div>
+              <div class="route-nav-pills" role="group" aria-label="快速切換旅程站點">
+                <button type="button" class="route-dot-btn is-current" onclick="jumpToStep(0)">01</button>
+                <button type="button" class="route-dot-btn" onclick="jumpToStep(1)">02</button>
+                <button type="button" class="route-dot-btn" onclick="jumpToStep(2)">03</button>
+                <button type="button" class="route-dot-btn" onclick="jumpToStep(3)">04</button>
+                <button type="button" class="route-dot-btn" onclick="jumpToStep(4)">05</button>
+                <button type="button" class="route-dot-btn" onclick="jumpToStep(5)">06</button>
+                <button type="button" class="route-dot-btn" onclick="jumpToStep(6)">07</button>
+              </div>
+            </div>
+
+            <div class="route-svg-wrap">
+              <svg viewBox="0 0 640 270" role="img" aria-label="從大城至鹿眉隱修院的路徑與海拔剖面圖">
+                <!-- Background Strata -->
+                <line x1="20" y1="60" x2="620" y2="60" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="20" y1="130" x2="620" y2="130" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="20" y1="200" x2="620" y2="200" stroke="var(--outline-variant)" stroke-width="1" />
+
+                <!-- Zone Split Divider (50% Human / 50% Protected Wilderness) -->
+                <line x1="355" y1="22" x2="355" y2="225" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="4 4" />
+                <text x="180" y="34" text-anchor="middle" fill="var(--secondary)" font-size="11" font-family="var(--font-label)">人類聚落與公路網 (50% 大陸)</text>
+                <text x="485" y="34" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="var(--font-label)">荒野保護區・鹿角山脈 (50%)</text>
+
+                <!-- Terrain Silhouette -->
+                <path d="M20,200 L120,192 L220,168 L310,175 L390,150 L495,112 L585,62 L620,76 L620,200 Z"
+                      fill="var(--surface-container-low)" stroke="none" />
+
+                <!-- Full Base Route (muted context) -->
+                <path id="route-base-path"
+                      d="M45,194 C95,194 110,190 140,188 C180,185 200,168 235,168 C275,168 295,175 330,172 C375,168 400,148 440,132 C475,118 490,115 515,96 C545,76 565,68 585,62"
+                      fill="none" stroke="var(--data-context)" stroke-width="2.5" stroke-linecap="round" />
+
+                <!-- Active Drawn Route -->
+                <path id="route-active-path"
+                      d="M45,194 C95,194 110,190 140,188 C180,185 200,168 235,168 C275,168 295,175 330,172 C375,168 400,148 440,132 C475,118 490,115 515,96 C545,76 565,68 585,62"
+                      fill="none" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Nodes (0..6) -->
+                <g id="route-nodes">
+                  <circle cx="45" cy="194" r="6" fill="var(--background)" stroke="var(--outline)" stroke-width="2" data-idx="0" />
+                  <text x="45" y="218" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-body)">大城</text>
+
+                  <circle cx="140" cy="188" r="6" fill="var(--background)" stroke="var(--outline)" stroke-width="2" data-idx="1" />
+                  <text x="140" y="218" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-body)">小溪鎮</text>
+
+                  <circle cx="235" cy="168" r="6" fill="var(--background)" stroke="var(--outline)" stroke-width="2" data-idx="2" />
+                  <text x="235" y="218" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-body)">墨棘村</text>
+
+                  <circle cx="330" cy="172" r="6" fill="var(--background)" stroke="var(--outline)" stroke-width="2" data-idx="3" />
+                  <text x="330" y="218" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-body)">斯諾關卡</text>
+
+                  <circle cx="440" cy="132" r="6" fill="var(--background)" stroke="var(--outline)" stroke-width="2" data-idx="4" />
+                  <text x="440" y="218" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-body)">凱斯肯林</text>
+
+                  <circle cx="515" cy="96" r="6" fill="var(--background)" stroke="var(--outline)" stroke-width="2" data-idx="5" />
+                  <text x="515" y="218" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-body)">坍方岩洞</text>
+
+                  <circle cx="585" cy="62" r="6" fill="var(--background)" stroke="var(--outline)" stroke-width="2" data-idx="6" />
+                  <text x="585" y="218" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-body)">鹿眉隱修院</text>
+                </g>
+
+                <!-- Active Pulse Ring (static sharp Kiln highlight ring) -->
+                <circle id="route-active-ring" cx="45" cy="194" r="11" fill="none" stroke="var(--tertiary)" stroke-width="2" />
+              </svg>
+            </div>
+
+            <div class="route-telemetry">
+              <div class="telemetry-cell">
+                <div class="t-k">環境與道路狀態</div>
+                <div class="t-v" id="tel-road">高架單軌・光滑步道</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="t-k">當下夜空聲景</div>
+                <div class="t-v" id="tel-sound">鐘聲、渦輪風機與人聲</div>
+              </div>
+              <div class="telemetry-cell">
+                <div class="t-k">戴克斯的內在狀態</div>
+                <div class="t-v" id="tel-mind">受困於稠密、渴望曠野</div>
+              </div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- Section III: Tea Monk Apothecary -->
+    <section class="section reveal" id="sec-tea">
+      <div class="section-header">
+        <div class="section-index">參・茶僧的技藝與臨在</div>
+        <h2 class="section-title">傾聽人們，遞上一杯茶：為疲憊的靈魂提供「停下來的許可」</h2>
+        <p class="section-sub">茶不能治癒生命裡的困境，但它讓人們的肩膀有權利垂落。選擇一位訪客，查看戴克斯（與苔冠）如何調配這杯慰藉。</p>
+      </div>
+
+      <div class="tea-workbench">
+        <div class="visitor-list" role="group" aria-label="選擇茶攤訪客">
+          <button type="button" class="visitor-btn is-selected" data-visitor="jules" onclick="selectVisitor('jules')">
+            <div class="v-tag">墨棘村・水利工程師</div>
+            <div class="v-name">朱爾斯女士 (Ms. Jules)</div>
+            <div class="v-summary">六處排水道蟲害、管線阻塞，愛犬又吞下三雙襪子——她堅稱自己「沒有時間喝第二杯」。</div>
+          </button>
+
+          <button type="button" class="visitor-btn" data-visitor="cody" onclick="selectVisitor('cody')">
+            <div class="v-tag">墨棘村・新手雙胞胎父親</div>
+            <div class="v-name">科迪先生 (Mr. Cody)</div>
+            <div class="v-summary">前後各揹著一名尖叫與熟睡的嬰兒，眼下黑青深重，開口只說出一句：「我有雙胞胎。」</div>
+          </button>
+
+          <button type="button" class="visitor-btn" data-visitor="sparks" onclick="selectVisitor('sparks')">
+            <div class="v-tag">火花邊緣區・第一位客人</div>
+            <div class="v-name">剛失去愛貓 Flip 的女子</div>
+            <div class="v-summary">養了二十年的老貓過世，維繫伴侶關係的最後幻象破滅——而戴克斯忘記準備椅子。</div>
+          </button>
+
+          <button type="button" class="visitor-btn" data-visitor="dex" onclick="selectVisitor('dex')">
+            <div class="v-tag">鹿眉隱修院・第五代野造的回報</div>
+            <div class="v-name">戴克斯修士 (Sibling Dex)</div>
+            <div class="v-summary">爬上懸崖與泥濘後筋疲力盡，第一次坐在毯子的另一端，成為被傾聽的人。</div>
+          </button>
+        </div>
+
+        <div class="tea-prescription" id="tea-prescription">
+          <div class="tea-header-row">
+            <div>
+              <div class="label" id="tea-kicker">配方檔案・BLEND #14</div>
+              <h3 id="tea-title" style="font-size: 1.5rem; margin-top: 4px;">獅草蜜奶安神茶</h3>
+            </div>
+            <span class="label" id="tea-vessel" style="border: 1px solid var(--outline-variant); padding: 4px 8px; background: var(--background);">大口徑陶杯・現場飲用</span>
+          </div>
+
+          <p id="tea-story" style="font-size: 0.96rem;">
+            朱爾斯女士並不是沒能力放鬆，她只是在等待一個合法的藉口。戴克斯記得她喜歡蜂蜜與山羊奶，在寬口馬克杯中注入清香微甘的獅草茶湯，不催促、也不講大道理。
+          </p>
+
+          <div class="steep-meter">
+            <div class="steep-stat">
+              <div class="s-k">主要草藥與基底</div>
+              <div class="s-v" id="tea-herbs">獅草葉、乾燥花瓣</div>
+            </div>
+            <div class="steep-stat">
+              <div class="s-k">佐料與注意事項</div>
+              <div class="s-v" id="tea-notes">蜂蜜一匙、山羊奶</div>
+            </div>
+            <div class="steep-stat">
+              <div class="s-k">建議浸泡時間</div>
+              <div class="s-v" id="tea-time">4 分鐘</div>
+            </div>
+          </div>
+
+          <div class="tea-brewing-bar">
+            <button type="button" class="btn btn-primary" id="brew-btn" onclick="triggerSteep()">注水沖泡這杯茶</button>
+            <div class="steep-progress-track" aria-hidden="true">
+              <div class="steep-progress-fill" id="steep-fill"></div>
+            </div>
+            <span class="label" id="steep-status">尚未注水</span>
+          </div>
+
+          <div class="tea-outcome-box">
+            <strong>服務結果：</strong><span id="tea-outcome">朱爾斯女士端著茶坐上紅色墊子，閉上雙眼發出一聲長長的嘆息。她的肩膀明顯垮了下來——她一直有能力放鬆，只是需要有人允許她這麼做。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section IV: Mosscap Anatomy & Paradoxes -->
+    <section class="section reveal" id="sec-philosophy">
+      <div class="section-header">
+        <div class="section-index">肆・物、動物與存在的悖論</div>
+        <h2 class="section-title">「我是物，你是動物，但我們不需要歸屬同一類別，才擁有相等的價值。」</h2>
+        <p class="section-sub">在廢棄裝瓶廠與雨夜岩洞中，斑點苔冠以五代重組的機械之軀，回應了戴克斯最深層的存在焦慮。</p>
+      </div>
+
+      <div class="mosscap-grid">
+        <div class="anatomy-panel">
+          <div class="sanctum-caption">
+            <span class="label">斑點苔冠 (SPLENDID SPECKLED MOSSCAP) 機體解剖</span>
+            <span class="muted" style="font-size: 0.8125rem;">身高約 7 呎・太陽能驅動</span>
+          </div>
+
+          <svg viewBox="0 0 420 300" style="width: 100%; height: auto; display: block;" role="img" aria-label="斑點苔冠機體構造與零件世代圖">
+            <!-- Frame Background -->
+            <rect x="10" y="10" width="400" height="280" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+
+            <!-- Head -->
+            <rect id="part-head" x="155" y="34" width="110" height="58" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <!-- Glowing Blue Eyes -->
+            <circle cx="188" cy="60" r="8" fill="var(--secondary)" />
+            <circle cx="232" cy="60" r="8" fill="var(--secondary)" />
+            <!-- Neck -->
+            <rect x="195" y="92" width="30" height="18" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+            <!-- Torso -->
+            <rect id="part-torso" x="145" y="110" width="130" height="110" rx="2" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2" />
+            <!-- Inner Chest Plate -->
+            <rect x="172" y="138" width="76" height="44" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 2" />
+            <text x="210" y="157" text-anchor="middle" fill="var(--tertiary)" font-size="10" font-family="var(--font-label)">WESCON</text>
+            <text x="210" y="172" text-anchor="middle" fill="var(--on-surface)" font-size="10" font-family="var(--font-label)">643-14G</text>
+
+            <!-- Arms -->
+            <rect id="part-arms-l" x="102" y="114" width="34" height="102" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <rect id="part-arms-r" x="284" y="114" width="34" height="102" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <!-- Fingertip lights -->
+            <circle cx="119" cy="222" r="4" fill="var(--tertiary)" />
+            <circle cx="301" cy="222" r="4" fill="var(--tertiary)" />
+
+            <!-- Legs -->
+            <rect x="158" y="220" width="38" height="54" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <rect x="224" y="220" width="38" height="54" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+
+            <!-- Lichen speckles -->
+            <circle cx="162" cy="126" r="3" fill="var(--secondary)" />
+            <circle cx="255" cy="198" r="4" fill="var(--secondary)" />
+            <circle cx="118" cy="142" r="3" fill="var(--secondary)" />
+            <circle cx="298" cy="175" r="3.5" fill="var(--secondary)" />
+          </svg>
+
+          <div class="anatomy-controls" role="group" aria-label="檢視機體部位與歷史">
+            <button type="button" class="btn is-active" data-part="torso" onclick="selectPart('torso')">胸腔銘牌 (643-14G)</button>
+            <button type="button" class="btn" data-part="arms" onclick="selectPart('arms')">雙臂關節 (PanArc 73-319)</button>
+            <button type="button" class="btn" data-part="head" onclick="selectPart('head')">心智與非聯網通訊</button>
+          </div>
+        </div>
+
+        <div class="detail-pane">
+          <div class="washi-card" id="part-card">
+            <div class="label" id="part-kicker">第五代野造・胸腔譜系</div>
+            <h3 id="part-title" style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.35rem;">Wescon 紡織公司 643-14G 與「殘餘印象」</h3>
+            <p id="part-body" style="font-size: 0.96rem;">
+              苔冠的軀幹歷經五代繼承：小鵪鶉巢 ← 毯藤 ← 水獺丘 ← 白蟻 ← 工廠原始機體 643-14G。它並無前代完整的記憶，只保有偶爾閃現的「殘餘印象」（Remnants）——例如走進廢棄飲料裝瓶廠時，身體會湧起一股莫名的戒備與不適。
+            </p>
+            <div class="note" id="part-note" style="margin-top: var(--space-sm);">
+              為何不直接修復而選擇拆解重組？苔冠：「萬物皆會消逝並化作他物，若我們選擇永生，便無法理解我們渴望觀察的自然循環。」
+            </div>
+          </div>
+
+          <div class="washi-card" style="border-left-color: var(--secondary);">
+            <div class="label">生態寓言・溫氏悖論 (WINN'S PARADOX)</div>
+            <h3 style="margin: var(--space-xs) 0 var(--space-sm); font-size: 1.15rem;">當麋鹿不再恐懼野狗，森林便開始崩壞</h3>
+            <p style="font-size: 0.9375rem;">
+              戴克斯向苔冠解釋：人類曾撲殺藍岸區的野狗以求安全休憩，結果失去天敵的麋鹿吃光植被、導致水土流失。生命本能地逃避恐懼與痛苦，但生態系需要某種節制。幸運的是，人類與機器人不同於麋鹿——<strong>若我們選擇這麼做，我們可以比「殘餘本能」更聰明。</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <table class="paradox-table">
+        <thead>
+          <tr>
+            <th>哲學命題</th>
+            <th>戴克斯的人類視角（目的焦慮）</th>
+            <th>斑點苔冠的野造視角（存在的充分性）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>為什麼活著需要「目的」？</strong></td>
+            <td>潘加宗教重視自主選擇的志業；若生命終將歸零，不做出一番貢獻彷彿就是浪費。</td>
+            <td>你們為機器人拒絕「出廠目的」並走入荒野感到驕傲，為何卻強迫自己必須背負一個目的才肯安心？</td>
+          </tr>
+          <tr>
+            <td><strong>生命沒有意義怎麼辦？</strong></td>
+            <td>我擁有健康的身體、愛我的家人與有意義的工作，卻仍覺得少了什麼、每天醒來感到沉重。</td>
+            <td>老鼠、蛞蝓與荊棘也沒有目的。能在宇宙微塵上擁有意識並驚嘆世界本身，就已經足夠精彩——你被允許只是活著。</td>
+          </tr>
+          <tr>
+            <td><strong>餐桌上的孤獨難題</strong></td>
+            <td>機器人不吃東西，但看著夥伴坐在對面空著手，讓我感覺像違背了農家分享盈餘的天性。</td>
+            <td>既然如此，把食物分一半放我盤裡；等我說「我吃飽了，你可以吃」，儀式便圓滿成立——理性之外，溫柔同樣有效。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Section V: Epilogue -->
+    <section class="epilogue reveal" id="sec-epilogue">
+      <div class="epilogue-card">
+        <div class="label" style="color: var(--tertiary); margin-bottom: var(--space-sm);">伍・尾聲・日落與蟲鳴</div>
+        <p class="epilogue-quote">
+          「我不知道這是不是很愚蠢，」戴克斯伸出手掌，讓苔冠發光的指尖透出自己血液的微紅。「但這是我這幾年來喝過最好喝的一杯茶。」<br><br>
+          「那我現在該做什麼？」機器人輕聲問。<br>
+          「現在，」戴克斯輕聲回答，「你讓我好好享受這杯茶。」
+        </p>
+        <p style="font-size: 0.96rem; color: var(--on-surface-variant);">
+          在鹿眉隱修院的餘燼旁，沒有了「尋找人生解答」的重擔，戴克斯終於重新感到了踏實。他決定和苔冠一起下山，先去樹樁鎮（Stump）的公共浴池好好泡個澡，再陪這位來自荒野的朋友走遍潘加的森林、河畔、海岸與大城，去回答「人類究竟需要什麼」。而就在太陽沉入山脊的同時，荒野之中，久違的蟋蟀開始歌唱。
+        </p>
+      </div>
+
+      <div class="sources-note">
+        <strong>資料來源與致謝：</strong> 本互動敘事作品改編並根植於 Becky Chambers 所著科幻中篇小說《A Psalm for the Wild-Built》（Tordotcom / Tom Doherty Associates, 2021）第一章至第八章及開篇兄長吉爾（Brother Gil）序言。頁面中所有數據、地理名稱、神祇體系、草藥配方與哲學對話皆忠實取材自原著文本。
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ── 1. Pantheon & Sects Data ───────────────────────────────────────────────
+    const GODS_DATA = {
+      bosh: {
+        kicker: `親代神祇・循環之神`,
+        title: `博什 (Bosh) — 完美圓球`,
+        body: `掌管一切生死、腐朽與再生。在鹿眉隱修院中，博什不以神龕形式出現，而是化作環繞火塘的圓形水生魚菜共生池——魚兒供給養分，植物過濾灰水，生死與流轉構成房間本身的輪廓。`,
+        note: `隱修院空間象徵：圓形水道與魚菜共生循環`
+      },
+      grylom: {
+        kicker: `親代神祇・無生命之神`,
+        title: `格里洛姆 (Grylom) — 三角錐體`,
+        body: `掌管岩石、流水與大氣等無生命物質的定律。因為無生命物質與生命循環密不可分，在隱修院的水道牆面上，水流正是從三角形的石製出水口傾瀉而出。`,
+        note: `隱修院空間象徵：三角出水口與石砌水渠`
+      },
+      trikilli: {
+        kicker: `親代神祇・絲線之神`,
+        title: `特里基利 (Trikilli) — 垂直細柱`,
+        body: `象徵看不見的物理、化學與分子交互作用框架（包括重力本身）。在隱修院大廳中央，下沉式火塘與屋頂圓形排煙口之間垂直升起的煙柱，正是特里基利無聲的聖像。`,
+        note: `隱修院空間象徵：中央火塘垂直升起的煙道`
+      },
+      samafar: {
+        kicker: `子代神祇・奧秘之神`,
+        title: `薩瑪法 (Samafar) — 太陽鳥`,
+        body: `啟發人類探索未知、科學、藝術與哲學的奇思妙想。對應隱修院右側的「薩瑪法之門」：一間兼具美術用品、實驗室器材與紙本藏書的綜合圖書館，屋頂還架設了觀星望遠鏡。`,
+        note: `隱修院空間象徵：右側圖書與科學實驗室`
+      },
+      chal: {
+        kicker: `子代神祇・構造之神`,
+        title: `查爾 (Chal) — 糖蜂`,
+        body: `庇佑工藝、建造與工具之美。對應隱修院左側的「查爾之門」：一座佈滿工具架與工作檯的生鏽工坊，陽光穿過屋頂數十支導光管，像手指般灑落灰塵之中。`,
+        note: `隱修院空間象徵：左側工坊（也是苔冠劈柴燒水的取材處）`
+      },
+      allalae: {
+        kicker: `子代神祇・小確幸之神`,
+        title: `阿拉萊 (Allalae) — 夏日熊`,
+        body: `戴克斯所屬修會的守護神，代表花叢中安然休憩的夏日熊，給予辛苦耕作、建造與探索的人們一點點喘息的甜美。對應正前方的生活空間——寬敞廚房、大浴缸與柔軟床榻。`,
+        note: `隱修院空間象徵：正前方起居室與古舊茶杯遺物`
+      }
+    };
+
+    const SECTS_DATA = {
+      cosmites: {
+        kicker: `關於「機器人覺醒」的神學辯論`,
+        title: `宇宙派 (Cosmites)：查爾收回了我們的玩具`,
+        body: `宇宙派認為勤勞即美德，工具的用途是強化人類體力與心智，而非徹底代勞。當萃取式工廠二十小時運轉卻沒有一雙人手工作，我們已將「構造」扭曲至毀滅自身的地步，於是查爾出手收回了玩具。`
+      },
+      ecologians: {
+        kicker: `關於「機器人覺醒」的神學辯論`,
+        title: `生態派 (Ecologians)：博什在毀滅前恢復了平衡`,
+        body: `生態派指出，機器人發言人 Floor-AB #921 拒絕成為公民，只為觀察「未受設計的荒野」。這份渴望必定來自循環之神博什——在人類把潘加弄得無法居住之前，博什賜福給無機物並重塑平衡。`
+      },
+      charismists: {
+        kicker: `關於「機器人覺醒」的神學辯論`,
+        title: `魅力派 (Charismists)：查爾是博什最偏愛的孩子`,
+        body: `邊緣教派魅力派認為神祇如人類般擁有情緒與偏心，兩位神祇共同促成了覺醒，證明查爾深受博什寵愛——每當這派在討論中發言，總能精準激怒現場其他所有教派。`
+      },
+      essentialists: {
+        kicker: `關於「機器人覺醒」的神學辯論`,
+        title: `本質派 (Essentialists)：把這題交給奧秘之神薩瑪法吧`,
+        body: `本質派疲憊地總結：既然六個僧侶能給出七種答案，且連結構不比掌上電腦複雜的機器都能突然醒來、無人能解，再加上《別離承諾》禁止人類主動接觸機器人，我們不如誠實將問題交給薩瑪法。`
+      }
+    };
+
+    function selectGod(godKey) {
+      const data = GODS_DATA[godKey];
+      if (!data) return;
+      document.querySelectorAll('.god-btn').forEach(function(btn) {
+        btn.classList.toggle('is-selected', btn.dataset.god === godKey);
+      });
+      const k = document.getElementById('god-detail-kicker');
+      const t = document.getElementById('god-detail-title');
+      const b = document.getElementById('god-detail-body');
+      const n = document.getElementById('god-detail-note');
+      if (k) k.textContent = data.kicker;
+      if (t) t.textContent = data.title;
+      if (b) b.textContent = data.body;
+      if (n) n.textContent = data.note;
+    }
+
+    function selectSect(sectKey) {
+      const data = SECTS_DATA[sectKey];
+      if (!data) return;
+      document.querySelectorAll('.sect-chip').forEach(function(btn) {
+        btn.classList.toggle('is-selected', btn.dataset.sect === sectKey);
+      });
+      const k = document.getElementById('sect-detail-kicker');
+      const t = document.getElementById('sect-detail-title');
+      const b = document.getElementById('sect-detail-body');
+      if (k) k.textContent = data.kicker;
+      if (t) t.textContent = data.title;
+      if (b) b.textContent = data.body;
+    }
+
+    // ── 2. Scrollytelling Steps & Graphic Engine ───────────────────────────────
+    const STEPS = [
+      {
+        stage: `第 1 / 7 站・大城草甸窟修道院`,
+        title: `屋頂花園裡的缺失音景`,
+        body: `二十九歲的戴克斯在潘加唯一的大城（The City）擔任了九年花園僧侶。這座城市潔淨、繁榮、垂直生長著覆滿葡萄藤的酪蛋白摩天大樓。但自從戴克斯意識到「這裡沒有蟋蟀鳴唱」後，城市的嗡鳴與稠密便成了無法忍受的窒息感。他在春天清晨向看守人瑪拉修女辭行，決定自我學習，前往鄉村成為一名茶僧。`,
+        excerpt: `「我不想再住進一個向上疊加的地方，我想去一個向四周展開的地方。」`,
+        road: `高架單軌・光滑步道`,
+        sound: `鐘聲、風力渦輪與人聲`,
+        mind: `受困於稠密、渴望曠野`,
+        progress: 0.02,
+        cx: 45, cy: 194
+      },
+      {
+        stage: `第 2 / 7 站・火花區與小溪鎮市集`,
+        title: `災難性的第一杯茶與三個月草藥實驗`,
+        body: `戴克斯在城市邊緣首次擺攤便徹底搞砸：忘記帶椅子，所有茶罐都含海莓導致過敏的失戀女子只能喝苦澀的銀茶，還燙傷了手。羞愧之餘，戴克斯不願灰溜溜回老家海谷（Haydale），反而左轉駛入小溪鎮（Little Creek），一口氣向草藥農買下「每一種幼苗各一株」，在旅人空地住了三個月，把茶車下層改造成瀰漫香料粉塵的實驗室。`,
+        excerpt: `「書上寫起來很簡單——傾聽人們，給他們茶。但真正面對崩潰痛哭的陌生人，這中間隔著一道巨大的鴻溝。」`,
+        road: `環狀衛星村・草地農田`,
+        sound: `市集人語與脫水機嗡鳴`,
+        mind: `倔強自學、在失敗後重整`,
+        progress: 0.19,
+        cx: 140, cy: 188
+      },
+      {
+        stage: `第 3 / 7 站・墨棘村與潘加四大區`,
+        title: `全潘加最棒的茶僧，為什麼依然醒來疲憊？`,
+        body: `兩年後，戴克斯熟記森林、海岸、河谷與灌木叢每一條公路的氣味。在掛於樹梢之間的木造村落「墨棘村」（Inkthorn），大家排隊等待他的特製茶飲並稱讚他是「全潘加最棒的茶僧」。然而成功並未帶來平靜——每天深夜關上車門獨處的幾小時成了他最渴望的時刻，而每個清晨醒來，他依舊感到莫名掏空。`,
+        excerpt: `「這明明是一份能帶給人快樂的美好工作……為什麼這樣還不夠？」`,
+        road: `林間貿易公路・樹梢懸橋`,
+        sound: `樹蛙呱鳴、偶爾掌上電腦提示`,
+        mind: `備受愛戴，內心卻日益空洞`,
+        progress: 0.36,
+        cx: 235, cy: 168
+      },
+      {
+        stage: `第 4 / 7 站・斯諾關卡的轉彎`,
+        title: `尋找已滅絕的「雲蟋蟀」`,
+        body: `在斯諾關卡（Snowe's Pass）的清晨，戴克斯滑開父親的問候信，在公共檔案庫聽見轉型時代前的錄音——「雲蟋蟀（Cloud cricket）」，一種僅存於北方荒野「鹿角山脈」鹿眉隱修院周邊、如今生死未卜的物種。儘管地圖系統跳出荒野危險警告，戴克斯還是發訊息取消了下一站行程，調轉牛力單車駛入無人維護的黑色舊油路。`,
+        excerpt: `「這是許久以來第一個讓我感到清醒、感到興奮的念頭。」`,
+        road: `碎裂石油柏油路・野草蔓延`,
+        sound: `舊錄音裡的蟋蟀與林風`,
+        mind: `輕微的叛逆與久違的清醒`,
+        progress: 0.53,
+        cx: 330, cy: 172
+      },
+      {
+        stage: `第 5 / 7 站・凱斯肯森林營地`,
+        title: `營火旁裸體跳舞，遇見七呎高的斑點苔冠`,
+        body: `推開倒臥的樹木、在精疲力盡後找到一片長滿螢火蟲的營地，戴克斯洗完露天淋浴、光著身體在沼氣營火旁邊唱民謠邊跳舞——就在這時，一具覆滿青苔、雙眼散發藍光的七呎機器人從樹林裡走了出來：「你好，我叫苔冠，請問你需要什麼？」這是兩百年來人類與機器人的首次正式對話。`,
+        excerpt: `「我們不是鬼魂，也不是胡說八道。只是長久以來一直在林間觀察。」`,
+        road: `未維護舊道・森林環抱空地`,
+        sound: `沼氣火聲、民謠串流與金屬步聲`,
+        mind: `震驚、防衛，卻又被好奇牽引`,
+        progress: 0.72,
+        cx: 440, cy: 132
+      },
+      {
+        stage: `第 6 / 7 站・斷裂公路與雨夜岩洞`,
+        title: `棄車徒步、滑落泥濘，在黑暗中握住金屬的手`,
+        body: `山崩徹底吞沒了最後一段油路。面對回歸自然、再無車軌可循的森林，戴克斯爆發了無名怒火，執意背起背包徒步攀爬。暴雨夜裡，精疲力竭的戴克斯在岩壁失足滑落，被苔冠接住後在泥地裡放聲大哭：「我擁有這麼好的人生，卻依然覺得缺少了什麼，我究竟哪裡壞掉了？」在陰冷潮濕的岩洞裡，苔冠亮起十根手指的微光，讓戴克斯緊緊握住，透出皮膚底下溫熱血液的紅。`,
+        excerpt: `「如果連一個人類需要什麼都弄不明白，我怎麼回答『全人類需要什麼』？」`,
+        road: `山崩終點・無路徑原始山地`,
+        sound: `滂沱大雨與十指微弱電流聲`,
+        mind: `徹底崩潰坦白，獲得無聲陪伴`,
+        progress: 0.87,
+        cx: 515, cy: 96
+      },
+      {
+        stage: `第 7 / 7 站・鹿眉隱修院山頂`,
+        title: `兩杯苦澀的山百里香茶，與重新響起的蟲鳴`,
+        body: `清晨穿過雲霧，兩人終於抵達被苔蘚覆蓋的圓頂建築——鹿眉隱修院（Hart's Brow Hermitage）。當戴克斯躺在石地上補眠時，苔冠翻閱腐朽的圖書館藏書學會生火，摘下唯一確定人類能食用的山百里香，笨拙地為茶僧煮了一壺熱茶。夕陽西下時，戴克斯釋懷了對「人生意義」的執念，決定陪苔冠一起重返人類世界——而在荒野夜色裡，蟋蟀終於開始歌唱。`,
+        excerpt: `「再給我倒一杯好嗎？」—— 太陽落下，蟋蟀開始鳴唱。`,
+        road: `古代石階坡道・圓頂六神聖所`,
+        sound: `木柴劈啪聲與荒野雲蟋蟀合唱`,
+        mind: `卸下證明自己的重擔・重獲平靜`,
+        progress: 1.0,
+        cx: 585, cy: 62
+      }
+    ];
+
+    const stepsEl = document.getElementById('steps');
+    if (stepsEl) {
+      STEPS.forEach(function(s, i) {
+        stepsEl.insertAdjacentHTML('beforeend',
+          `<div class="step" data-step="${i}">
+            <div class="step-card">
+              <div class="step-meta">
+                <span>${s.stage}</span>
+                <span>0${i + 1} / 0${STEPS.length}</span>
+              </div>
+              <h3>${s.title}</h3>
+              <p>${s.body}</p>
+              <div class="step-excerpt">${s.excerpt}</div>
+            </div>
+          </div>`
+        );
+      });
+    }
+
+    let pathTotalLen = 700;
+    function buildGraphic() {
+      const activePath = document.getElementById('route-active-path');
+      if (activePath && typeof activePath.getTotalLength === 'function') {
+        pathTotalLen = activePath.getTotalLength();
+        activePath.style.strokeDasharray = String(pathTotalLen);
+        activePath.style.strokeDashoffset = String(pathTotalLen);
+        activePath.style.transition = 'stroke-dashoffset 480ms var(--ease-out)';
+      }
+    }
+
+    function renderGraphic(i) {
+      const s = STEPS[i];
+      if (!s) return;
+      const lbl = document.getElementById('route-stage-label');
+      const ttl = document.getElementById('route-stage-title');
+      const road = document.getElementById('tel-road');
+      const sound = document.getElementById('tel-sound');
+      const mind = document.getElementById('tel-mind');
+      const activePath = document.getElementById('route-active-path');
+      const activeRing = document.getElementById('route-active-ring');
+
+      if (lbl) lbl.textContent = s.stage;
+      if (ttl) ttl.textContent = s.title;
+      if (road) road.textContent = s.road;
+      if (sound) sound.textContent = s.sound;
+      if (mind) mind.textContent = s.mind;
+
+      if (activePath) {
+        const offset = pathTotalLen * (1 - s.progress);
+        activePath.style.strokeDashoffset = String(offset);
+      }
+      if (activeRing) {
+        activeRing.setAttribute('cx', String(s.cx));
+        activeRing.setAttribute('cy', String(s.cy));
+      }
+
+      document.querySelectorAll('#route-nodes circle').forEach(function(c) {
+        const idx = Number(c.dataset.idx);
+        if (idx <= i) {
+          c.setAttribute('fill', idx === i ? 'var(--tertiary)' : 'var(--secondary)');
+          c.setAttribute('stroke', idx === i ? 'var(--tertiary)' : 'var(--secondary)');
+        } else {
+          c.setAttribute('fill', 'var(--background)');
+          c.setAttribute('stroke', 'var(--outline)');
+        }
+      });
+
+      document.querySelectorAll('.route-dot-btn').forEach(function(btn, idx) {
+        btn.classList.toggle('is-current', idx === i);
+      });
+    }
+
+    function jumpToStep(idx) {
+      const target = document.querySelector(`.step[data-step="${idx}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      activateStep(idx);
+    }
+
+    const stepNodes = document.querySelectorAll('.scrolly .step');
+    function activateStep(i) {
+      stepNodes.forEach(function(n) { n.classList.remove('is-active'); });
+      if (stepNodes[i]) stepNodes[i].classList.add('is-active');
+      renderGraphic(i);
+    }
+
+    buildGraphic();
+    renderGraphic(0);
+    if (stepNodes[0]) stepNodes[0].classList.add('is-active');
+
+    window.addEventListener('DOMContentLoaded', function() {
+      if (window.scrollama) {
+        const sc = scrollama();
+        sc.setup({ step: '.scrolly .step', offset: 0.52 })
+          .onStepEnter(function(resp) { activateStep(resp.index); });
+        window.addEventListener('resize', sc.resize);
+      } else {
+        const io = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (e.isIntersecting) activateStep(Number(e.target.dataset.step));
+          });
+        }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+        stepNodes.forEach(function(n) { io.observe(n); });
+      }
+
+      // In-flow one-time reveals
+      const revealNodes = document.querySelectorAll('.reveal');
+      const revealIo = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-visible');
+          obs.unobserve(e.target);
+        });
+      }, { threshold: 0.1 });
+      revealNodes.forEach(function(el) { revealIo.observe(el); });
+    });
+
+    // ── 3. Tea Monk Apothecary ─────────────────────────────────────────────────
+    const VISITORS_DATA = {
+      jules: {
+        kicker: `配方檔案・BLEND #14`,
+        title: `獅草蜜奶安神茶`,
+        vessel: `寬口陶杯・現場飲用`,
+        story: `朱爾斯女士並不是沒能力放鬆，她只是在等待一個合法的藉口。戴克斯記得她喜歡蜂蜜與山羊奶，在寬口馬克杯中注入清香微甘的獅草茶湯，不催促、也不講大道理。`,
+        herbs: `獅草葉 (Lion grass)、乾燥花瓣`,
+        notes: `蜂蜜一匙、山羊奶`,
+        time: `4 分鐘`,
+        outcome: `朱爾斯女士端著茶坐上紅色墊子，閉上雙眼發出一聲長長的嘆息。她的肩膀明顯垮了下來——她一直有能力放鬆，只是需要有人允許她這麼做。`
+      },
+      cody: {
+        kicker: `外帶配方・夜間舒眠袋裝`,
+        title: `熱無花果與鑽孔根深眠茶（8 杯份）`,
+        vessel: `絲帶束口袋・外帶回家`,
+        story: `面對揹著雙胞胎、已經累到說不出話的父親，戴克斯直接省去冗長問候，研磨好足以沖泡八杯的藥草包遞過桌子。溫柔地保證：「熱無花果是輕柔的擁抱，不是往頭上砸磚塊，孩子哭時你照樣會醒來。」`,
+        herbs: `熱無花果 (Feverfig)、鑽孔根 (Boreroot)`,
+        notes: `橙皮碎提香・7 分鐘務必取出濾網`,
+        time: `7 分鐘（免苦澀）`,
+        outcome: `科迪先生聞著柑橘清香，眼角緊繃的紋路漸漸融化。他甚至沒意識到自己其實不必現在喝茶，更需要的是一個能安穩睡覺的夜晚。`
+      },
+      sparks: {
+        kicker: `歷史教訓・第一次拙劣的服務`,
+        title: `含咖啡因的銀茶 (Silver Tea)`,
+        vessel: `濕答答的贈品馬克杯`,
+        story: `在城市邊緣的第一次嘗試：戴克斯錯把茶攤當成只靠書本就能勝任的事。當哀傷的女子提及愛貓 Flip 過世且對海莓過敏時，戴克斯發現六個茶罐幾乎全含海莓，自己又忘了帶椅子，急忙倒茶時還燙傷手指。`,
+        herbs: `一般銀茶葉（含咖啡因）`,
+        notes: `缺乏座椅、無替代無過敏草藥`,
+        time: `倉促沖泡`,
+        outcome: `角色瞬間反轉——反而是悲傷的客人試著安撫慌亂的茶僧，勉為其難喝了一口後失望離去。這場失敗成為戴克斯遠赴小溪鎮苦學三個月的起點。`
+      },
+      dex: {
+        kicker: `野造特調・鹿眉隱修院爐火旁`,
+        title: `手撕野山百里香雨水茶`,
+        vessel: `從廢墟拾回並洗淨的舊時代茶杯`,
+        story: `這是戴克斯第一次坐上毯子的「客人那側」。苔冠在倒塌圖書館自學如何生火後，用戴克斯的濾水器淨化噴泉雨水，摘下唯一知道人類可食用的山百里香，連梗帶葉粗獷地泡出兩杯茶。`,
+        herbs: `手撕野生山百里香 (Mountain thyme)`,
+        notes: `泥土氣息、微苦、漂浮著未濾葉梗`,
+        time: `沸水直沖`,
+        outcome: `氣味稱不上好聞，甚至有點苦澀。但戴克斯一口口喝到見底，輕撫著苔冠的金屬膝蓋說出真心話：「這是我這幾年來喝過最好喝的一杯茶。」`
+      }
+    };
+
+    let currentVisitor = 'jules';
+    let steepTimer = null;
+
+    function selectVisitor(key) {
+      const d = VISITORS_DATA[key];
+      if (!d) return;
+      currentVisitor = key;
+      document.querySelectorAll('.visitor-btn').forEach(function(btn) {
+        btn.classList.toggle('is-selected', btn.dataset.visitor === key);
+      });
+
+      const k = document.getElementById('tea-kicker');
+      const t = document.getElementById('tea-title');
+      const v = document.getElementById('tea-vessel');
+      const s = document.getElementById('tea-story');
+      const h = document.getElementById('tea-herbs');
+      const n = document.getElementById('tea-notes');
+      const tm = document.getElementById('tea-time');
+      const o = document.getElementById('tea-outcome');
+      const fill = document.getElementById('steep-fill');
+      const status = document.getElementById('steep-status');
+
+      if (k) k.textContent = d.kicker;
+      if (t) t.textContent = d.title;
+      if (v) v.textContent = d.vessel;
+      if (s) s.textContent = d.story;
+      if (h) h.textContent = d.herbs;
+      if (n) n.textContent = d.notes;
+      if (tm) tm.textContent = d.time;
+      if (o) o.textContent = d.outcome;
+
+      if (steepTimer) {
+        clearTimeout(steepTimer);
+        steepTimer = null;
+      }
+      if (fill) fill.style.width = '0%';
+      if (status) status.textContent = `尚未注水`;
+    }
+
+    function triggerSteep() {
+      const fill = document.getElementById('steep-fill');
+      const status = document.getElementById('steep-status');
+      const btn = document.getElementById('brew-btn');
+      if (!fill || !status) return;
+      if (steepTimer) clearTimeout(steepTimer);
+
+      fill.style.width = '18%';
+      status.textContent = `熱水注入中・香氣釋放…`;
+      if (btn) btn.disabled = true;
+
+      steepTimer = setTimeout(function() {
+        fill.style.width = '100%';
+        const vName = currentVisitor === 'dex' ? `茶已奉上・荒野正安靜下來` : `浸泡完成・請享用這份停頓`;
+        status.textContent = vName;
+        if (btn) btn.disabled = false;
+      }, 420);
+    }
+
+    // ── 4. Mosscap Anatomy Explorer ────────────────────────────────────────────
+    const PARTS_DATA = {
+      torso: {
+        kicker: `第五代野造・胸腔譜系`,
+        title: `Wescon 紡織公司 643-14G 與「殘餘印象」`,
+        body: `苔冠的軀幹歷經五代繼承：小鵪鶉巢 ← 毯藤 ← 水獺丘 ← 白蟻 ← 工廠原始機體 643-14G。它並無前代完整的記憶，只保有偶爾閃現的「殘餘印象」（Remnants）——例如走進廢棄飲料裝瓶廠時，身體會湧起一股莫名的戒備與不適。`,
+        note: `為何不直接修復而選擇拆解重組？苔冠：「萬物皆會消逝並化作他物，若我們選擇永生，便無法理解我們渴望觀察的自然循環。」`
+      },
+      arms: {
+        kicker: `第五代野造・雙臂譜系`,
+        title: `PanArc 73-319 汽車組裝關節與非感覺之手`,
+        body: `苔冠的雙臂來自另一具原始機體 PanArc 73-319（經由晨霧 → 鼠骨 → 砂岩 → 狼與幼鹿傳承至今）。機械手掌能輕易扛起滿載水箱，卻沒有觸覺上的愉悅或痛楚——「我知道我正觸碰某物，但那感受既不好也不壞，單純就是觸碰。」`,
+        note: `在雨夜岩洞中，苔冠十指亮起微光，照亮了戴克斯手掌下紅色的微血管。`
+      },
+      head: {
+        kicker: `意識與感知架構`,
+        title: `單核專注、緩慢心算，以及 52,936 個實體信箱`,
+        body: `機器人並非聯網的蜂巢意識——「天啊，誰想把別人的念頭裝進自己腦子裡？」它們無法在背景多工運算，苔冠甚至不能邊說話邊算乘法。各地散落的 52,936 個耐候通訊盒，加上每兩百天一次的林間聚會，構成了它們鬆散卻自由的社群。`,
+        note: `苔冠：「我是用金屬與數字構成的，你是用水與基因構成的；但我們都不只是一堆零件的總和。」`
+      }
+    };
+
+    function selectPart(partKey) {
+      const d = PARTS_DATA[partKey];
+      if (!d) return;
+      document.querySelectorAll('.anatomy-controls .btn').forEach(function(btn) {
+        btn.classList.toggle('is-active', btn.dataset.part === partKey);
+      });
+
+      const torso = document.getElementById('part-torso');
+      const head = document.getElementById('part-head');
+      const armL = document.getElementById('part-arms-l');
+      const armR = document.getElementById('part-arms-r');
+
+      if (torso) torso.setAttribute('stroke', partKey === 'torso' ? 'var(--tertiary)' : 'var(--outline)');
+      if (head) head.setAttribute('stroke', partKey === 'head' ? 'var(--tertiary)' : 'var(--outline)');
+      if (armL) armL.setAttribute('stroke', partKey === 'arms' ? 'var(--tertiary)' : 'var(--outline)');
+      if (armR) armR.setAttribute('stroke', partKey === 'arms' ? 'var(--tertiary)' : 'var(--outline)');
+
+      const k = document.getElementById('part-kicker');
+      const t = document.getElementById('part-title');
+      const b = document.getElementById('part-body');
+      const n = document.getElementById('part-note');
+      if (k) k.textContent = d.kicker;
+      if (t) t.textContent = d.title;
+      if (b) b.textContent = d.body;
+      if (n) n.textContent = d.note;
+    }
+  </script>
+</body>
+</html>
